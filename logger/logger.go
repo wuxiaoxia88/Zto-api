@@ -71,7 +71,16 @@ func NewLogger(logDir string, level LogLevel) (*Logger, error) {
 
 func (l *Logger) rotateIfNeeded() error {
 	today := time.Now().Format("2006-01-02")
-	if l.currentDay == today && l.file != nil {
+	needRotate := l.currentDay != today || l.file == nil
+
+	// 检查文件大小 (50MB 轮转)
+	if !needRotate && l.file != nil {
+		if info, err := l.file.Stat(); err == nil && info.Size() > 50*1024*1024 {
+			needRotate = true
+		}
+	}
+
+	if !needRotate {
 		return nil
 	}
 
@@ -83,6 +92,18 @@ func (l *Logger) rotateIfNeeded() error {
 	}
 
 	logPath := filepath.Join(l.logDir, fmt.Sprintf("service_%s.log", today))
+
+	// 如果文件超过 50MB，添加序号
+	if info, err := os.Stat(logPath); err == nil && info.Size() > 50*1024*1024 {
+		for i := 1; i <= 99; i++ {
+			rotated := filepath.Join(l.logDir, fmt.Sprintf("service_%s.%d.log", today, i))
+			if _, err := os.Stat(rotated); os.IsNotExist(err) {
+				logPath = rotated
+				break
+			}
+		}
+	}
+
 	file, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
 	if err != nil {
 		return err
@@ -91,11 +112,21 @@ func (l *Logger) rotateIfNeeded() error {
 	l.file = file
 	l.currentDay = today
 
-	// 同时输出到控制台和文件
-	multiWriter := io.MultiWriter(os.Stdout, file)
-	l.logger = log.New(multiWriter, "", 0)
+	// Windows GUI 模式下 stdout 可能无效，只写入文件
+	var writer io.Writer = file
+	if isStdoutAvailable() {
+		writer = io.MultiWriter(os.Stdout, file)
+	}
+	l.logger = log.New(writer, "", 0)
 
 	return nil
+}
+
+// isStdoutAvailable 检测 stdout 是否可用（Windows GUI 模式下不可用）
+func isStdoutAvailable() bool {
+	// 尝试获取 stdout 的文件信息
+	_, err := os.Stdout.Stat()
+	return err == nil
 }
 
 func (l *Logger) log(level LogLevel, format string, args ...interface{}) {
@@ -110,8 +141,12 @@ func (l *Logger) log(level LogLevel, format string, args ...interface{}) {
 	message := fmt.Sprintf(format, args...)
 
 	l.mu.Lock()
-	defer l.mu.Unlock()
 	l.logger.Println(prefix + message)
+	// 确保日志及时写入磁盘
+	if l.file != nil {
+		l.file.Sync()
+	}
+	l.mu.Unlock()
 }
 
 // Debug 调试日志
@@ -150,6 +185,16 @@ func Token(format string, args ...interface{}) {
 // API API 相关日志
 func API(format string, args ...interface{}) {
 	Info("[API] "+format, args...)
+}
+
+// WithRequestID 带请求 ID 的日志
+func WithRequestID(requestID string, format string, args ...interface{}) {
+	Info("[REQ:%s] "+format, append([]interface{}{requestID}, args...)...)
+}
+
+// Health 健康监测相关日志
+func Health(format string, args ...interface{}) {
+	Info("[HEALTH] "+format, args...)
 }
 
 // Close 关闭日志器

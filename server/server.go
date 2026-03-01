@@ -18,6 +18,7 @@ import (
 
 	"zto-api-proxy/auth"
 	"zto-api-proxy/config"
+	"zto-api-proxy/health"
 	"zto-api-proxy/logger"
 	"zto-api-proxy/proxy"
 )
@@ -37,30 +38,48 @@ type ProxyRecord struct {
 
 // Server HTTP 服务器
 type Server struct {
-	proxyClient *proxy.Client
-	refreshFunc func() error
-	httpServer  *http.Server
-	history     []ProxyRecord
-	historyLock sync.RWMutex
-	lastFetch   time.Time
-	zboxStatus  string
-	zboxPid     string
-	zboxLock    sync.Mutex
-	authManager *auth.AuthManager
-	rateLimiter *auth.RateLimiter
+	proxyClient   *proxy.Client
+	refreshFunc   func() error
+	httpServer    *http.Server
+	history       []ProxyRecord
+	historyLock   sync.RWMutex
+	lastFetch     time.Time
+	zboxStatus    string
+	zboxPid       string
+	zboxLock      sync.Mutex
+	authManager   *auth.AuthManager
+	rateLimiter   *auth.RateLimiter
+	healthMonitor *health.HealthMonitor
 }
 
 // NewServer 创建服务器
 func NewServer(proxyClient *proxy.Client, refreshFunc func() error) *Server {
 	cfg := config.GetConfig()
+
+	// 创建健康监测器
+	hm := health.NewHealthMonitor(refreshFunc, func(old, newStatus health.Status) {
+		logger.Warn("服务健康状态变化: %s → %s", old, newStatus)
+	})
+
 	s := &Server{
-		proxyClient: proxyClient,
-		refreshFunc: refreshFunc,
-		zboxStatus:  "检测中...",
-		authManager: auth.NewAuthManager(),
-		rateLimiter: auth.NewRateLimiter(cfg.RateLimitPerMin, cfg.RateLimitPerMin*10),
+		proxyClient:   proxyClient,
+		refreshFunc:   refreshFunc,
+		zboxStatus:    "检测中...",
+		authManager:   auth.NewAuthManager(),
+		rateLimiter:   auth.NewRateLimiter(cfg.RateLimitPerMin, cfg.RateLimitPerMin*10),
+		healthMonitor: hm,
 	}
-	s.CheckZBox() // 启动时检查一次
+
+	// 连接 proxy 请求回调到健康监测
+	if proxyClient != nil {
+		proxyClient.OnRequestDone = func(success bool) {
+			hm.RecordRequest(success)
+		}
+	}
+
+	s.CheckZBox()
+	hm.Start() // 启动健康监测
+
 	return s
 }
 
@@ -81,6 +100,7 @@ func (s *Server) Start() error {
 
 	// 公开 API (无需认证)
 	mux.HandleFunc("/health", s.handleHealth)
+	mux.HandleFunc("/metrics", s.handleMetrics)
 
 	// 透传模式 API (需 write 权限)
 	mux.Handle("/proxy", writeAuth(http.HandlerFunc(s.handleProxy)))
@@ -146,6 +166,9 @@ func (s *Server) Start() error {
 
 // Stop 停止服务器
 func (s *Server) Stop() error {
+	if s.healthMonitor != nil {
+		s.healthMonitor.Stop()
+	}
 	if s.httpServer != nil {
 		return s.httpServer.Close()
 	}
@@ -466,6 +489,13 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 		"lastFetch":   "",
 		"zboxStatus":  zboxStatus,
 		"zboxPid":     zboxPid,
+		"authEnabled": cfg.AuthEnabled,
+	}
+
+	// 健康信息
+	if s.healthMonitor != nil {
+		healthInfo := s.healthMonitor.GetHealthInfo()
+		status["health"] = healthInfo
 	}
 
 	if !s.lastFetch.IsZero() {
@@ -488,6 +518,33 @@ func (s *Server) handleStatus(w http.ResponseWriter, r *http.Request) {
 	}
 
 	s.jsonResponse(w, status)
+}
+
+// Metrics 端点
+func (s *Server) handleMetrics(w http.ResponseWriter, r *http.Request) {
+	var memStats runtime.MemStats
+	runtime.ReadMemStats(&memStats)
+
+	metrics := map[string]interface{}{
+		"runtime": map[string]interface{}{
+			"goroutines":  runtime.NumGoroutine(),
+			"heapAllocMB": float64(memStats.HeapAlloc) / 1024 / 1024,
+			"sysMemMB":    float64(memStats.Sys) / 1024 / 1024,
+			"numGC":       memStats.NumGC,
+			"goVersion":   runtime.Version(),
+		},
+		"tokenValid": config.IsTokenValid(),
+	}
+
+	if s.healthMonitor != nil {
+		metrics["health"] = s.healthMonitor.GetHealthInfo()
+	}
+
+	s.historyLock.RLock()
+	metrics["recentRequests"] = len(s.history)
+	s.historyLock.RUnlock()
+
+	s.jsonResponse(w, metrics)
 }
 
 // 手动刷新
