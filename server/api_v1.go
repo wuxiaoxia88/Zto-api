@@ -9,6 +9,7 @@ import (
 
 	"zto-api-proxy/config"
 	"zto-api-proxy/proxy"
+	"zto-api-proxy/query"
 )
 
 const apiVersion = "3.0.0"
@@ -71,6 +72,14 @@ func (s *Server) RegisterV1Routes(mux *http.ServeMux, readAuth, writeAuth func(h
 	mux.Handle("/api/v1/status", readAuth(http.HandlerFunc(s.handleV1Status)))
 	mux.Handle("/api/v1/query", writeAuth(http.HandlerFunc(s.handleQuery)))
 	mux.Handle("/api/v1/batch", writeAuth(http.HandlerFunc(s.handleBatch)))
+
+	// 查询模板
+	mux.Handle("/api/v1/templates", readAuth(http.HandlerFunc(s.handleTemplates)))
+	mux.Handle("/api/v1/templates/", readAuth(http.HandlerFunc(s.handleTemplateByID)))
+
+	// 导出任务
+	mux.Handle("/api/v1/tasks", readAuth(http.HandlerFunc(s.handleTasks)))
+	mux.Handle("/api/v1/tasks/", readAuth(http.HandlerFunc(s.handleTaskByID)))
 }
 
 // --- 服务发现 ---
@@ -87,6 +96,8 @@ func (s *Server) handleDiscover(w http.ResponseWriter, r *http.Request) {
 			"status":       "/api/v1/status",
 			"query":        "/api/v1/query",
 			"batch":        "/api/v1/batch",
+			"templates":    "/api/v1/templates",
+			"tasks":        "/api/v1/tasks",
 			"openapi":      "/api/v1/openapi.json",
 			"health":       "/health",
 			"metrics":      "/metrics",
@@ -466,3 +477,108 @@ func (s *Server) v1Error(w http.ResponseWriter, statusCode int, code, message, d
 
 // Ensure strings import is used
 var _ = strings.TrimPrefix
+
+// --- 查询模板 CRUD ---
+
+func (s *Server) handleTemplates(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case "GET":
+		templates := s.templateStore.GetAll()
+		s.v1Response(w, http.StatusOK, templates, nil)
+
+	case "POST":
+		var tmpl query.QueryTemplate
+		if err := json.NewDecoder(r.Body).Decode(&tmpl); err != nil {
+			s.v1Error(w, http.StatusBadRequest, "INVALID_REQUEST", "请求体解析失败", err.Error())
+			return
+		}
+		if tmpl.Name == "" || tmpl.TargetURL == "" {
+			s.v1Error(w, http.StatusBadRequest, "MISSING_FIELDS", "name 和 targetUrl 是必需的", "")
+			return
+		}
+		if err := s.templateStore.Add(&tmpl); err != nil {
+			s.v1Error(w, http.StatusInternalServerError, "SAVE_FAILED", "保存失败", err.Error())
+			return
+		}
+		s.v1Response(w, http.StatusOK, tmpl, nil)
+
+	default:
+		s.v1Error(w, http.StatusMethodNotAllowed, "METHOD_NOT_ALLOWED", "只支持 GET/POST", "")
+	}
+}
+
+func (s *Server) handleTemplateByID(w http.ResponseWriter, r *http.Request) {
+	id := strings.TrimPrefix(r.URL.Path, "/api/v1/templates/")
+	if id == "" {
+		s.v1Error(w, http.StatusBadRequest, "MISSING_ID", "缺少模板 ID", "")
+		return
+	}
+
+	switch r.Method {
+	case "GET":
+		tmpl := s.templateStore.GetByID(id)
+		if tmpl == nil {
+			s.v1Error(w, http.StatusNotFound, "NOT_FOUND", "模板不存在", "")
+			return
+		}
+		s.v1Response(w, http.StatusOK, tmpl, nil)
+
+	case "PUT":
+		var tmpl query.QueryTemplate
+		if err := json.NewDecoder(r.Body).Decode(&tmpl); err != nil {
+			s.v1Error(w, http.StatusBadRequest, "INVALID_REQUEST", "请求体解析失败", err.Error())
+			return
+		}
+		if err := s.templateStore.Update(id, &tmpl); err != nil {
+			s.v1Error(w, http.StatusNotFound, "NOT_FOUND", err.Error(), "")
+			return
+		}
+		s.v1Response(w, http.StatusOK, map[string]string{"message": "更新成功"}, nil)
+
+	case "DELETE":
+		if err := s.templateStore.Delete(id); err != nil {
+			s.v1Error(w, http.StatusNotFound, "NOT_FOUND", err.Error(), "")
+			return
+		}
+		s.v1Response(w, http.StatusOK, map[string]string{"message": "删除成功"}, nil)
+
+	default:
+		s.v1Error(w, http.StatusMethodNotAllowed, "METHOD_NOT_ALLOWED", "只支持 GET/PUT/DELETE", "")
+	}
+}
+
+// --- 导出任务 ---
+
+func (s *Server) handleTasks(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case "GET":
+		tasks := s.taskQueue.GetAllTasks()
+		s.v1Response(w, http.StatusOK, tasks, nil)
+	default:
+		s.v1Error(w, http.StatusMethodNotAllowed, "METHOD_NOT_ALLOWED", "只支持 GET", "")
+	}
+}
+
+func (s *Server) handleTaskByID(w http.ResponseWriter, r *http.Request) {
+	id := strings.TrimPrefix(r.URL.Path, "/api/v1/tasks/")
+	if id == "" {
+		s.v1Error(w, http.StatusBadRequest, "MISSING_ID", "缺少任务 ID", "")
+		return
+	}
+
+	task := s.taskQueue.GetTask(id)
+	if task == nil {
+		s.v1Error(w, http.StatusNotFound, "NOT_FOUND", "任务不存在", "")
+		return
+	}
+
+	// 如果任务完成且请求下载
+	if r.URL.Query().Get("download") == "true" && task.Status == query.TaskCompleted && task.FilePath != "" {
+		w.Header().Set("Content-Disposition", fmt.Sprintf(`attachment; filename="%s"`, task.FileName))
+		w.Header().Set("Content-Type", "application/octet-stream")
+		http.ServeFile(w, r, task.FilePath)
+		return
+	}
+
+	s.v1Response(w, http.StatusOK, task, nil)
+}

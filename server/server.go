@@ -21,6 +21,7 @@ import (
 	"zto-api-proxy/health"
 	"zto-api-proxy/logger"
 	"zto-api-proxy/proxy"
+	"zto-api-proxy/query"
 )
 
 //go:embed static/*
@@ -50,6 +51,8 @@ type Server struct {
 	authManager   *auth.AuthManager
 	rateLimiter   *auth.RateLimiter
 	healthMonitor *health.HealthMonitor
+	templateStore *query.TemplateStore
+	taskQueue     *query.TaskQueue
 }
 
 // NewServer 创建服务器
@@ -68,6 +71,8 @@ func NewServer(proxyClient *proxy.Client, refreshFunc func() error) *Server {
 		authManager:   auth.NewAuthManager(),
 		rateLimiter:   auth.NewRateLimiter(cfg.RateLimitPerMin, cfg.RateLimitPerMin*10),
 		healthMonitor: hm,
+		templateStore: query.NewTemplateStore(),
+		taskQueue:     query.NewTaskQueue(),
 	}
 
 	// 连接 proxy 请求回调到健康监测
