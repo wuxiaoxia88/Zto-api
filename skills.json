@@ -1,0 +1,100 @@
+{
+  "name": "zto-api-proxy",
+  "description": "中通快递 API 代理服务 - 提供订单查询、轨迹跟踪、省区报表、数据导出等功能。支持通过统一认证 Token 代理访问中通内部 API，免去手动登录和 Cookie 管理。",
+  "version": "3.0.0",
+  "author": "ZTO API Proxy Team",
+  "homepage": "http://localhost:8765",
+  "capabilities": [
+    "order_query",
+    "todo_count",
+    "province_report",
+    "generic_proxy",
+    "batch_query",
+    "data_export"
+  ],
+  "authentication": {
+    "type": "api_key",
+    "header": "X-API-Key",
+    "description": "在请求头中传入 X-API-Key。可通过 POST /admin/api-keys 创建。认证默认关闭，可在 config.json 中设置 authEnabled: true 启用。"
+  },
+  "endpoints": {
+    "discover": {
+      "method": "GET",
+      "path": "/api/v1/discover",
+      "description": "服务发现 - 返回服务描述、版本、可用端点"
+    },
+    "capabilities": {
+      "method": "GET",
+      "path": "/api/v1/capabilities",
+      "description": "能力声明 - 返回可用的查询类型和参数 schema"
+    },
+    "query": {
+      "method": "POST",
+      "path": "/api/v1/query",
+      "description": "通用查询 - 通过结构化参数查询任意中通 API",
+      "requestBody": {
+        "targetUrl": "string (必填) - 目标 API URL",
+        "method": "string (默认 POST) - HTTP 方法",
+        "headers": "object (可选) - 自定义请求头",
+        "body": "object (可选) - 请求体"
+      }
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/api/v1/batch",
+      "description": "批量查询 - 一次执行多个查询 (最多 20 条)",
+      "requestBody": {
+        "queries": "array of QueryRequest"
+      }
+    },
+    "status": {
+      "method": "GET",
+      "path": "/api/v1/status",
+      "description": "增强状态 - 服务健康、Token 有效性、运行指标"
+    },
+    "openapi": {
+      "method": "GET",
+      "path": "/api/v1/openapi.json",
+      "description": "OpenAPI 3.0 规范文件"
+    },
+    "health": {
+      "method": "GET",
+      "path": "/health",
+      "description": "健康检查 (无需认证)"
+    },
+    "metrics": {
+      "method": "GET",
+      "path": "/metrics",
+      "description": "运行指标 (Go runtime + 健康监测)"
+    }
+  },
+  "examples": {
+    "query_orders": {
+      "description": "查询今日预约单",
+      "request": {
+        "method": "POST",
+        "url": "/api/v1/query",
+        "headers": { "X-API-Key": "<your-api-key>" },
+        "body": {
+          "targetUrl": "https://preorder-query-center.gw.zt-express.com/preOrderQuery/getSiteOrderTraceList",
+          "method": "POST",
+          "body": {
+            "traceQueryChannel": "ALL_PICK_CHANNEL",
+            "startTime": "2025-01-01 00:00:00",
+            "endTime": "2025-01-01 23:59:59",
+            "pageNum": 1,
+            "pageSize": 50
+          }
+        }
+      }
+    },
+    "check_status": {
+      "description": "检查服务状态",
+      "request": {
+        "method": "GET",
+        "url": "/api/v1/status",
+        "headers": { "X-API-Key": "<your-api-key>" }
+      }
+    }
+  }
+}

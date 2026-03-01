@@ -134,6 +134,9 @@ func (s *Server) Start() error {
 	mux.Handle("/api/curls", readAuth(http.HandlerFunc(s.handleCurls)))
 	mux.Handle("/api/curls/", readAuth(http.HandlerFunc(s.handleCurlByID)))
 
+	// v1 API (AI Agent 集成)
+	s.RegisterV1Routes(mux, readAuth, writeAuth)
+
 	// 构建中间件链: Security Headers → CORS → Rate Limit → Body Size → Log → Handler
 	handler := auth.SecurityHeaders(
 		s.corsMiddleware(
