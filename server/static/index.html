@@ -36,18 +36,20 @@
         </div>
         <div class="nav-item" onclick="switchTab('tester', this)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                </path>
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
             </svg>
             API 测试
+        </div>
+        <div class="nav-item" onclick="switchTab('converter', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 3v10M12 3v18M7 14v7M3 21h18"></path>
+            </svg>
+            cURL 转换
         </div>
         <div class="nav-item" onclick="switchTab('settings', this)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="3"></circle>
-                <path
-                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
-                </path>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
             </svg>
             系统设置
         </div>
@@ -58,11 +60,10 @@
         <div id="tab-dashboard" class="section active">
             <div class="header">
                 <div>
-                    <div style="color: var(--text-dim); font-size: 14px; margin-bottom: 4px;">ZTO API PROXY SERVICE
-                    </div>
+                    <div style="color: var(--text-dim); font-size: 13px; margin-bottom: 4px;">ZTO API PROXY SERVICE</div>
                     <h1>服务运行概览</h1>
                 </div>
-                <div style="display: flex; gap: 12px;">
+                <div style="display: flex; gap: 10px;">
                     <button class="btn btn-primary" onclick="triggerRefresh()">立即刷新 Token</button>
                     <button class="btn" onclick="apiAction('/admin/open-logs')">日志目录</button>
                 </div>
@@ -79,20 +80,14 @@
                 </div>
                 <div class="card">
                     <div class="card-label">安全过期预测</div>
-                    <div id="expire-container" style="display: flex; flex-direction: column; gap: 8px;">
+                    <div id="expire-container" style="display: flex; flex-direction: column; gap: 6px;">
                         <div>
-                            <span
-                                style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 2px;">应用授权
-                                (10h)</span>
-                            <span class="card-val" style="color: var(--warning); font-size: 20px;"
-                                id="expire-app">--:--:--</span>
+                            <span style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 2px;">应用授权 (10h)</span>
+                            <span class="card-val" style="color: var(--warning); font-size: 18px;" id="expire-app">--:--:--</span>
                         </div>
-                        <div style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 6px;">
-                            <span
-                                style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 2px;">会话授权
-                                (14d)</span>
-                            <span class="card-val" style="color: var(--success); font-size: 16px;"
-                                id="expire-sess">--:--:--</span>
+                        <div style="border-top: 1px solid var(--border); padding-top: 6px;">
+                            <span style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 2px;">会话授权 (14d)</span>
+                            <span class="card-val" style="color: var(--success); font-size: 14px;" id="expire-sess">--:--:--</span>
                         </div>
                     </div>
                 </div>
@@ -103,8 +98,8 @@
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                <h2 style="font-size: 18px; font-weight: 600;">实时运行控制台</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+                <h2>实时运行控制台</h2>
                 <span style="font-size: 12px; color: var(--text-dim);">实时滚动最新 50 条系统日志</span>
             </div>
             <div class="terminal" id="terminal"></div>
@@ -114,8 +109,7 @@
         <div id="tab-history" class="section">
             <div class="header">
                 <h1>请求历史记录</h1>
-                <button class="btn" style="font-size: 12px; padding: 6px 16px;"
-                    onclick="apiAction('/admin/clear-logs')">清空记录</button>
+                <button class="btn btn-sm" onclick="apiAction('/admin/clear-logs')">清空记录</button>
             </div>
             <table class="logs-table">
                 <thead>
@@ -135,61 +129,110 @@
         <div id="tab-tester" class="section">
             <div class="header">
                 <h1>API 测试终端</h1>
-                <div style="display: flex; gap: 10px;">
-                    <button class="btn" style="font-size: 12px; padding: 6px 14px;"
-                        onclick="document.getElementById('curl-modal').style.display='flex'">导入 cURL</button>
-                    <select id="t-presets" onchange="applyPreset()"
-                        style="background: #0b0e14; border: 1px solid var(--border); color: var(--text-dim); border-radius: 8px; padding: 0 10px; font-size: 12px;">
-                        <option value="">快速选择模版...</option>
-                        <option value="trace">预约单跟单 (SiteOrderTrace)</option>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-sm" onclick="showCurlModal()">导入 cURL</button>
+                    <select id="favorites-select" onchange="loadFavoriteBySelect()" style="padding: 6px 12px; font-size: 12px; min-width: 120px;">
+                        <option value="">我的收藏...</option>
+                    </select>
+                    <select id="t-presets" onchange="applyPreset()" style="padding: 6px 12px; font-size: 12px;">
+                        <option value="">快速模板...</option>
+                        <option value="trace">预约单跟单</option>
                         <option value="todo">待办事项汇总</option>
-                        <option value="province">字节省市区数据报表</option>
+                        <option value="province">省市区数据报表</option>
                     </select>
+                    <button class="btn btn-sm btn-primary" onclick="showSaveModal()">保存当前</button>
                 </div>
             </div>
-            <div class="card" style="margin-bottom: 24px;">
-                <div style="display: flex; gap: 12px; margin-bottom: 20px;">
-                    <select id="t-method"
-                        style="width: 120px; background: #0b0e14; border: 1px solid var(--border); color: white; border-radius: 10px; padding: 0 12px;">
+
+            <div class="card" style="margin-bottom: 20px;">
+                <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                    <select id="t-method" style="width: 100px;">
                         <option>GET</option>
-                        <option>POST</option>
+                        <option selected>POST</option>
                     </select>
-                    <input id="t-url" type="text" placeholder="/api/query/order_trace" value="/api/query/order_trace"
-                        style="flex: 1; background: #0b0e14; border: 1px solid var(--border); color: white; border-radius: 10px; padding: 12px 16px;">
-                    <button class="btn btn-primary" style="padding: 0 32px;" onclick="execTest()">发送</button>
+                    <input id="t-url" type="text" placeholder="输入 API URL" value="/api/query/order_trace" style="flex: 1;">
+                    <button class="btn btn-primary" onclick="execTest()">发送</button>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                     <div>
-                        <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 8px;">Custom Headers (JSON)
-                        </div>
-                        <textarea id="t-headers" placeholder='{ "siteinfo": "...", "x-zop-ns": "..." }'
-                            style="width: 100%; height: 180px; background: #0b0e14; border: 1px solid var(--border); color: #ced6e0; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 13px;">{}</textarea>
+                        <div class="form-label">Custom Headers (JSON)</div>
+                        <textarea id="t-headers" placeholder='{ "siteinfo": "...", "x-zop-ns": "..." }' style="width: 100%; height: 160px;">{}</textarea>
                     </div>
                     <div>
-                        <div style="font-size: 13px; color: var(--text-dim); margin-bottom: 8px;">Request Payload (JSON)
-                        </div>
-                        <textarea id="t-body"
-                            style="width: 100%; height: 180px; background: #0b0e14; border: 1px solid var(--border); color: #ced6e0; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 13px;">{}</textarea>
+                        <div class="form-label">Request Payload</div>
+                        <textarea id="t-body" style="width: 100%; height: 160px;">{}</textarea>
                     </div>
                 </div>
             </div>
-            <div style="font-size: 14px; margin-bottom: 12px; font-weight: 500;">Response Result:</div>
-            <pre id="t-result" class="terminal" style="height: 350px; color: #ced6e0;"></pre>
+
+            <div class="result-header">
+                <span class="result-title">Response Result:</span>
+                <button class="btn btn-sm copy-btn" onclick="copyResult()">复制结果</button>
+            </div>
+            <pre id="t-result" class="terminal" style="height: 300px;"></pre>
         </div>
 
-        <!-- cURL Import Modal -->
-        <div id="curl-modal"
-            style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center;">
-            <div class="card" style="width: 600px; background: #161b22;">
-                <h2 style="margin-bottom: 16px;">导入浏览器 cURL 指令</h2>
-                <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">粘贴 Chrome DevTools 中 "Copy as
-                    cURL" 的内容，系统将自动解析 URL 和 JSON 载荷。</p>
-                <textarea id="curl-input" placeholder="curl 'http://...' -H '...' --data-raw '{...}'"
-                    style="width:100%; height:200px; margin-bottom:16px;"></textarea>
-                <div style="display:flex; justify-content:flex-end; gap:12px;">
-                    <button class="btn" onclick="document.getElementById('curl-modal').style.display='none'">取消</button>
-                    <button class="btn btn-primary" onclick="parseAndImportCurl()">解析并导入</button>
+        <!-- cURL Converter -->
+        <div id="tab-converter" class="section">
+            <div class="header">
+                <h1>cURL 转换器</h1>
+                <button class="btn btn-sm" onclick="showConverterHelp()">使用说明</button>
+            </div>
+
+            <!-- 上方两栏并列 -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                <!-- 左侧：粘贴 cURL -->
+                <div class="card" style="display: flex; flex-direction: column;">
+                    <div class="step-indicator">
+                        <span class="step-number">1</span>
+                        <span class="step-title">粘贴 cURL 命令</span>
+                    </div>
+                    <textarea id="conv-curl-input" placeholder="curl 'https://api.zt-express.com/...' -H 'Content-Type: application/json' --data-raw '{...}'" style="width: 100%; flex: 1; min-height: 220px;"></textarea>
+                    <div style="margin-top: auto; padding-top: 12px; display: flex; gap: 10px;">
+                        <button class="btn btn-primary" onclick="parseCurlForConverter()">解析 cURL</button>
+                        <button class="btn" onclick="clearConverter()">清空</button>
+                    </div>
                 </div>
+
+                <!-- 右侧：参数解析结果 -->
+                <div class="card" id="conv-step2" style="display: flex; flex-direction: column;">
+                    <div class="step-indicator">
+                        <span class="step-number">2</span>
+                        <span class="step-title">参数解析结果</span>
+                    </div>
+                    <div class="info-box" id="conv-info" style="display: none;"></div>
+                    <div style="flex: 1; overflow-y: auto;">
+                        <table class="param-table" id="conv-params-table">
+                            <thead>
+                                <tr>
+                                    <th width="70">类型</th>
+                                    <th width="120">参数名</th>
+                                    <th>原始值</th>
+                                    <th width="150">n8n 表达式</th>
+                                </tr>
+                            </thead>
+                            <tbody id="conv-params-body">
+                                <tr><td colspan="4" style="text-align: center; color: var(--text-dim);">请先解析 cURL 命令</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下方：生成结果 -->
+            <div class="card" id="conv-step3">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <div class="step-indicator" style="margin-bottom: 0;">
+                        <span class="step-number">3</span>
+                        <span class="step-title">生成 n8n JSON</span>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-primary" onclick="generateN8nJson()">生成代码</button>
+                        <button class="btn copy-btn" onclick="copyN8nJson()">复制 JSON</button>
+                        <button class="btn" onclick="openInTester()">在 API 测试打开</button>
+                    </div>
+                </div>
+                <pre id="conv-output" class="code-block" style="min-height: 150px; max-height: 280px; overflow-y: auto;"></pre>
             </div>
         </div>
 
@@ -198,41 +241,172 @@
             <div class="header">
                 <h1>系统参数设置</h1>
             </div>
-            <div class="card" style="max-width: 650px;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
-                    <div>
-                        <label
-                            style="display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">监听端口
-                            (需重启生效)</label>
-                        <input type="number" id="s-port"
-                            style="width: 100%; background: #0b0e14; border: 1px solid var(--border); color: white; border-radius: 8px; padding: 10px 14px;">
+            <div class="card" style="max-width: 600px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+                    <div class="form-group">
+                        <label class="form-label">监听端口 (需重启生效)</label>
+                        <input type="number" id="s-port" style="width: 100%;">
                     </div>
-                    <div>
-                        <label
-                            style="display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">最大重试次数</label>
-                        <input type="number" id="s-retries"
-                            style="width: 100%; background: #0b0e14; border: 1px solid var(--border); color: white; border-radius: 8px; padding: 10px 14px;">
+                    <div class="form-group">
+                        <label class="form-label">最大重试次数</label>
+                        <input type="number" id="s-retries" style="width: 100%;">
                     </div>
-                    <div>
-                        <label
-                            style="display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">凌晨刷新时间点</label>
-                        <input type="text" id="s-refresh"
-                            style="width: 100%; background: #0b0e14; border: 1px solid var(--border); color: white; border-radius: 8px; padding: 10px 14px;">
+                    <div class="form-group">
+                        <label class="form-label">凌晨刷新时间点</label>
+                        <input type="text" id="s-refresh" style="width: 100%;" placeholder="00:05">
                     </div>
-                    <div>
-                        <label
-                            style="display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">傍晚预防刷新点</label>
-                        <input type="text" id="s-prevent"
-                            style="width: 100%; background: #0b0e14; border: 1px solid var(--border); color: white; border-radius: 8px; padding: 10px 14px;">
+                    <div class="form-group">
+                        <label class="form-label">预刷新提前量 (分钟)</label>
+                        <input type="number" id="s-prerefresh" style="width: 100%;" min="5" max="60" placeholder="10">
+                        <span style="font-size: 11px; color: var(--text-dim); margin-top: 4px; display: block;">Token 过期前多少分钟自动刷新</span>
                     </div>
                 </div>
-                <button class="btn btn-primary" style="width: 100%; padding: 14px;"
-                    onclick="commitSettings()">保存所有配置</button>
+                <button class="btn btn-primary" style="width: 100%;" onclick="commitSettings()">保存所有配置</button>
             </div>
         </div>
     </div>
 
+    <!-- cURL Import Modal -->
+    <div id="curl-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>导入浏览器 cURL 指令</h2>
+                <button class="modal-close" onclick="hideCurlModal()">&times;</button>
+            </div>
+            <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">粘贴 Chrome DevTools 中 "Copy as cURL" 的内容，系统将自动解析 URL 和载荷。</p>
+            <textarea id="curl-input" placeholder="curl 'http://...' -H '...' --data-raw '{...}'" style="width:100%; height:180px; margin-bottom:16px;"></textarea>
+            <div style="display:flex; justify-content:flex-end; gap:10px;">
+                <button class="btn" onclick="hideCurlModal()">取消</button>
+                <button class="btn btn-primary" onclick="parseAndImportCurl()">解析并导入</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Save cURL Modal -->
+    <div id="save-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="save-modal-title">保存到收藏</h2>
+                <button class="modal-close" onclick="hideSaveModal()">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">名称</label>
+                <input type="text" id="save-name" placeholder="例如：预约单查询" style="width: 100%;">
+            </div>
+            <div class="form-group">
+                <label class="form-label">备注说明 (可选)</label>
+                <textarea id="save-remark" placeholder="描述这个请求的用途..." style="width: 100%; height: 80px;"></textarea>
+            </div>
+            <input type="hidden" id="save-edit-id">
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top: 16px;">
+                <button class="btn" onclick="hideSaveModal()">取消</button>
+                <button class="btn btn-primary" onclick="saveCurl()">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Converter Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>cURL 转换器使用说明</h2>
+                <button class="modal-close" onclick="hideHelpModal()">&times;</button>
+            </div>
+            <div style="font-size: 13px; line-height: 1.8; color: var(--text-dim);">
+                <p><strong>功能说明：</strong></p>
+                <p>将浏览器复制的 cURL 命令转换为 n8n HTTP Request 节点可用的 JSON 格式，支持智能日期表达式转换。</p>
+                <br>
+                <p><strong>使用步骤：</strong></p>
+                <ol style="margin-left: 20px;">
+                    <li>在浏览器开发者工具中，右键点击网络请求 → 复制 → 复制为 cURL</li>
+                    <li>粘贴到输入框，点击"解析 cURL"</li>
+                    <li>为日期参数选择合适的 n8n 表达式</li>
+                    <li>点击"生成代码"获取 JSON</li>
+                    <li>复制到 n8n 的 HTTP Request 节点 Body 中使用</li>
+                </ol>
+                <br>
+                <p><strong>参数分类说明：</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><span class="param-tag param-tag-date">📅 日期</span> - 时间相关参数，支持转换为 n8n 日期表达式</li>
+                    <li><span class="param-tag param-tag-page">📄 分页</span> - 分页相关参数</li>
+                    <li><span class="param-tag param-tag-filter">🔍 筛选</span> - 筛选条件参数</li>
+                    <li><span class="param-tag param-tag-other">⚙️ 其他</span> - 其他业务参数</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Favorites Modal -->
+    <div id="manage-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2>管理收藏</h2>
+                <button class="modal-close" onclick="hideManageModal()">&times;</button>
+            </div>
+            <div id="manage-list" style="max-height: 400px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
     <script>
+        // ========== 全局变量 ==========
+        let savedCurls = [];
+        let converterData = {
+            url: '',
+            method: 'POST',
+            headers: {},
+            body: {},
+            contentType: 'application/json',
+            params: []
+        };
+
+        // ========== 参数分类规则 ==========
+        const paramRules = {
+            date: ['startTime', 'endTime', 'beginTime', 'start_time', 'end_time', 'createTime', 'updateTime', 'operateTime', 'scanTime', 'date', 'time', 'datetime'],
+            pagination: ['pageSize', 'pageNum', 'pageIndex', 'currentPage', 'page', 'size', 'limit', 'offset', 'perPage', 'page_size', 'page_num'],
+            filter: ['siteCode', 'siteType', 'status', 'type', 'channel', 'traceQueryChannel', 'feeStatus', 'loopbagType', 'transferCenterCode', 'manageAreaCode', 'rfids', 'feeDerateStatus']
+        };
+
+        // ========== 日期表达式选项 ==========
+        const dateExpressions = {
+            'keep': { label: '保持原值', expr: null },
+            'today_start': { label: '今天开始', expr: "{{ $now.startOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'today_start_date': { label: '今天 (不带时间)', expr: "{{ $now.toFormat('yyyy-MM-dd') }}" },
+            'today_end': { label: '今天结束', expr: "{{ $now.endOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'yesterday_start': { label: '昨天开始', expr: "{{ $now.minus({days: 1}).startOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'yesterday_start_date': { label: '昨天 (不带时间)', expr: "{{ $now.minus({days: 1}).toFormat('yyyy-MM-dd') }}" },
+            'yesterday_end': { label: '昨天结束', expr: "{{ $now.minus({days: 1}).endOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            '2days_ago': { label: '2天前', expr: "{{ $now.minus({days: 2}).startOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            '2days_ago_date': { label: '2天前 (不带时间)', expr: "{{ $now.minus({days: 2}).toFormat('yyyy-MM-dd') }}" },
+            '3days_ago': { label: '3天前', expr: "{{ $now.minus({days: 3}).startOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            '3days_ago_date': { label: '3天前 (不带时间)', expr: "{{ $now.minus({days: 3}).toFormat('yyyy-MM-dd') }}" },
+            'last7_start': { label: '最近7天起始', expr: "{{ $now.minus({days: 7}).startOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'last30_start': { label: '最近30天起始', expr: "{{ $now.minus({days: 30}).startOf('day').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'month_start': { label: '本月1号', expr: "{{ $now.startOf('month').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'month_start_date': { label: '本月1号 (不带时间)', expr: "{{ $now.startOf('month').toFormat('yyyy-MM-dd') }}" },
+            'month_end': { label: '本月最后一天', expr: "{{ $now.endOf('month').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'month_end_date': { label: '本月最后一天 (不带时间)', expr: "{{ $now.endOf('month').toFormat('yyyy-MM-dd') }}" },
+            'last_month_start': { label: '上月1号', expr: "{{ $now.minus({months: 1}).startOf('month').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'last_month_start_date': { label: '上月1号 (不带时间)', expr: "{{ $now.minus({months: 1}).startOf('month').toFormat('yyyy-MM-dd') }}" },
+            'last_month_end': { label: '上月最后一天', expr: "{{ $now.minus({months: 1}).endOf('month').toFormat('yyyy-MM-dd HH:mm:ss') }}" },
+            'last_month_end_date': { label: '上月最后一天 (不带时间)', expr: "{{ $now.minus({months: 1}).endOf('month').toFormat('yyyy-MM-dd') }}" }
+        };
+
+        // ========== 分页参数选项 ==========
+        const pageExpressions = {
+            'keep': { label: '保持原值', value: null },
+            'size_50': { label: '50 条/页', value: 50 },
+            'size_100': { label: '100 条/页', value: 100 },
+            'size_200': { label: '200 条/页', value: 200 },
+            'size_500': { label: '500 条/页', value: 500 },
+            'page_1': { label: '第 1 页', value: 1 },
+            'page_2': { label: '第 2 页', value: 2 },
+            'page_3': { label: '第 3 页', value: 3 },
+            'page_5': { label: '第 5 页', value: 5 },
+            'page_10': { label: '第 10 页', value: 10 },
+            'custom': { label: '自定义...', value: 'custom' }
+        };
+
+        // ========== 页面初始化 ==========
         function switchTab(id, el) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
             document.getElementById('tab-' + id).classList.add('active');
@@ -240,31 +414,98 @@
             el.classList.add('active');
             if (id === 'history') loadHistory();
             if (id === 'settings') loadConfig();
+            if (id === 'tester') loadFavorites();
         }
+
+        // ========== 状态更新 ==========
+        let tokenExpireData = { appExpire: null, sessExpire: null };
 
         async function updateStatus() {
             try {
                 const res = await fetch('/status');
                 const data = await res.json();
-
                 const dot = document.getElementById('auth-dot');
                 const txt = document.getElementById('auth-text');
                 if (data.tokenValid) {
                     dot.className = 'dot dot-success';
-                    txt.innerText = '已授权 ✓';
+                    txt.innerText = '已授权';
                     txt.style.color = 'var(--success)';
                 } else {
                     dot.className = 'dot dot-danger';
-                    txt.innerText = '未授权 ✗';
+                    txt.innerText = '未授权';
                     txt.style.color = 'var(--danger)';
                 }
-
                 document.getElementById('last-sync').innerText = '最后同步: ' + fmtTime(data.lastRefresh);
-                document.getElementById('expire-app').innerText = fmtDetailedTime(data.appExpire);
-                document.getElementById('expire-sess').innerText = fmtDetailedTime(data.sessExpire);
                 document.getElementById('zbox-status').innerText = data.zboxStatus || '未检测';
                 document.getElementById('zbox-pid').innerText = 'PID: ' + (data.zboxPid || '--');
+
+                // 保存过期时间戳用于倒计时
+                tokenExpireData.appExpire = data.appExpire ? new Date(data.appExpire) : null;
+                tokenExpireData.sessExpire = data.sessExpire ? new Date(data.sessExpire) : null;
+
+                // 立即更新一次倒计时
+                updateCountdown();
             } catch (e) { }
+        }
+
+        // 动态倒计时更新
+        function updateCountdown() {
+            const now = new Date();
+            const appEl = document.getElementById('expire-app');
+            const sessEl = document.getElementById('expire-sess');
+
+            // 应用授权倒计时
+            if (tokenExpireData.appExpire) {
+                const diff = tokenExpireData.appExpire - now;
+                if (diff > 0) {
+                    appEl.innerText = formatCountdown(diff);
+                    // 小于 10 分钟变红色闪烁
+                    if (diff < 10 * 60 * 1000) {
+                        appEl.style.color = 'var(--danger)';
+                        appEl.classList.add('blink');
+                    } else if (diff < 30 * 60 * 1000) {
+                        appEl.style.color = 'var(--warning)';
+                        appEl.classList.remove('blink');
+                    } else {
+                        appEl.style.color = 'var(--warning)';
+                        appEl.classList.remove('blink');
+                    }
+                } else {
+                    appEl.innerText = '已过期';
+                    appEl.style.color = 'var(--danger)';
+                    appEl.classList.add('blink');
+                }
+            } else {
+                appEl.innerText = '--:--:--';
+            }
+
+            // 会话授权倒计时
+            if (tokenExpireData.sessExpire) {
+                const diff = tokenExpireData.sessExpire - now;
+                if (diff > 0) {
+                    sessEl.innerText = formatCountdown(diff);
+                    sessEl.style.color = 'var(--success)';
+                } else {
+                    sessEl.innerText = '已过期';
+                    sessEl.style.color = 'var(--danger)';
+                }
+            } else {
+                sessEl.innerText = '--:--:--';
+            }
+        }
+
+        // 格式化倒计时
+        function formatCountdown(ms) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            if (days > 0) {
+                return `${days}天 ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
         }
 
         async function syncLogs() {
@@ -274,28 +515,20 @@
                 const lines = await res.json();
                 const container = document.getElementById('terminal');
                 let html = '';
-
                 if (!lines || lines.length === 0) {
                     container.innerHTML = '<div class="line"><span class="t-info">[SYSTEM]</span> <span>正在监听新日志...</span></div>';
                     return;
                 }
-
-                // 反转显示，最新的在最下面（符合传统控制台习惯）
                 lines.forEach(line => {
                     const m = line.match(/\[(.*?)\] \[(.*?)\] (.*)/);
                     if (m) {
                         const level = m[2].toLowerCase();
-                        html += `<div class="line">
-                            <span class="t-time">${m[1]}</span>
-                            <span class="t-${level}">[${m[2]}]</span>
-                            <span>${m[3]}</span>
-                        </div>`;
+                        html += `<div class="line"><span class="t-time">${m[1]}</span><span class="t-${level}">[${m[2]}]</span><span>${m[3]}</span></div>`;
                     } else if (line.trim() !== "") {
                         html += `<div class="line"><span>${line}</span></div>`;
                     }
                 });
                 container.innerHTML = html;
-                // 自动滚动到底部
                 container.scrollTop = container.scrollHeight;
             } catch (e) { }
         }
@@ -308,15 +541,16 @@
                 const sColor = l.statusCode < 400 ? 'var(--success)' : 'var(--danger)';
                 html += `<tr>
                     <td>${new Date(l.time).toLocaleTimeString()}</td>
-                    <td><span style="font-weight:700; color:var(--primary)">${l.method}</span></td>
-                    <td style="color:var(--text-main); font-family:monospace; font-size:12px;">${l.url}</td>
-                    <td><span style="color:${sColor}; font-weight:700;">${l.statusCode}</span></td>
+                    <td><span style="font-weight:600; color:var(--accent)">${l.method}</span></td>
+                    <td style="font-family:monospace; font-size:12px;">${l.url}</td>
+                    <td><span style="color:${sColor}; font-weight:600;">${l.statusCode}</span></td>
                     <td>${l.duration}ms</td>
                 </tr>`;
             });
             document.getElementById('history-body').innerHTML = html;
         }
 
+        // ========== API 测试 ==========
         async function execTest() {
             const m = document.getElementById('t-method').value;
             let u = document.getElementById('t-url').value;
@@ -326,7 +560,6 @@
 
             let finalUrl = u;
             let fetchOpt = { method: m };
-
             const h = document.getElementById('t-headers').value;
             let headersObj = {};
             try {
@@ -336,7 +569,6 @@
                 return;
             }
 
-            // 智能转换与代理转发
             if (u.startsWith('http')) {
                 let mapped = false;
                 if (u.includes('/getSiteOrderTraceList')) { finalUrl = '/api/query/order_trace'; mapped = true; }
@@ -345,35 +577,21 @@
 
                 if (!mapped) {
                     finalUrl = '/proxy';
-
                     let payload = b;
                     let contentType = headersObj['Content-Type'] || headersObj['content-type'] || 'application/json';
-
                     if (!contentType.includes('json') && b && !b.trim().startsWith('{') && b.includes('=')) {
                         contentType = 'application/x-www-form-urlencoded';
                     } else {
-                        try {
-                            payload = b ? JSON.parse(b) : {};
-                        } catch (e) {
-                            payload = b;
-                        }
+                        try { payload = b ? JSON.parse(b) : {}; } catch (e) { payload = b; }
                     }
-
                     fetchOpt = {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            url: u,
-                            method: m,
-                            body: payload,
-                            headers: headersObj,
-                            contentType: contentType
-                        })
+                        body: JSON.stringify({ url: u, method: m, body: payload, headers: headersObj, contentType: contentType })
                     };
                 }
             }
 
-            // 处理普通本地请求设置
             if (finalUrl !== '/proxy' && m === 'POST') {
                 fetchOpt.body = b;
                 fetchOpt.headers = { 'Content-Type': 'application/json' };
@@ -384,7 +602,7 @@
                 const text = await r.text();
                 try {
                     const d = JSON.parse(text);
-                    rEl.innerText = JSON.stringify(d, null, 4);
+                    rEl.innerText = JSON.stringify(d, null, 2);
                 } catch (e) {
                     rEl.innerText = text;
                 }
@@ -398,78 +616,213 @@
             const u = document.getElementById('t-url');
             const m = document.getElementById('t-method');
             const b = document.getElementById('t-body');
+            const today = new Date().toISOString().split('T')[0];
 
             if (v === 'trace') {
                 u.value = '/api/query/order_trace';
                 m.value = 'POST';
-                b.value = JSON.stringify({
-                    "traceQueryChannel": "ALL_PICK_CHANNEL",
-                    "startTime": new Date().toISOString().split('T')[0] + " 00:00:00",
-                    "endTime": new Date().toISOString().split('T')[0] + " 23:59:59",
-                    "pageNum": 1,
-                    "pageSize": 50,
-                    "pageIndex": 1
-                }, null, 4);
+                b.value = JSON.stringify({ "traceQueryChannel": "ALL_PICK_CHANNEL", "startTime": today + " 00:00:00", "endTime": today + " 23:59:59", "pageNum": 1, "pageSize": 50, "pageIndex": 1 }, null, 2);
             } else if (v === 'todo') {
                 u.value = '/orders/todo';
                 m.value = 'POST';
-                b.value = JSON.stringify({ "traceQueryChannel": "ALL_PICK_CHANNEL" }, null, 4);
+                b.value = JSON.stringify({ "traceQueryChannel": "ALL_PICK_CHANNEL" }, null, 2);
             } else if (v === 'province') {
                 u.value = '/province-report';
                 m.value = 'POST';
-                b.value = JSON.stringify({
-                    "empCode": "",
-                    "complianceResult": "",
-                    "complianceResultQueryList": [],
-                    "orderServiceType": [],
-                    "startTime": new Date().toISOString().split('T')[0],
-                    "endTime": new Date().toISOString().split('T')[0],
-                    "batchList": [],
-                    "comparisonQueryCode": "",
-                    "ddzlCompare": "",
-                    "ddzlCompareType": 1,
-                    "ddzlCompareCount": null,
-                    "provinceName": "",
-                    "cityName": "",
-                    "tiktokArea": "",
-                    "streetName": "",
-                    "siteCode": "",
-                    "siteName": "",
-                    "sortType": 1,
-                    "sortField": "",
-                    "whetherPreDepart": null,
-                    "whetherNewAreaBatch": null,
-                    "queryDateRangeType": 1,
-                    "pageSize": 100,
-                    "pageIndex": 1
-                }, null, 4);
+                b.value = JSON.stringify({ "startTime": today, "endTime": today, "pageSize": 100, "pageIndex": 1 }, null, 2);
             }
         }
+
+        function copyResult() {
+            const text = document.getElementById('t-result').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('.result-header .copy-btn');
+                btn.classList.add('copied');
+                setTimeout(() => btn.classList.remove('copied'), 1500);
+            });
+        }
+
+        // ========== cURL 导入 Modal ==========
+        function showCurlModal() { document.getElementById('curl-modal').classList.add('active'); }
+        function hideCurlModal() { document.getElementById('curl-modal').classList.remove('active'); document.getElementById('curl-input').value = ''; }
 
         function parseAndImportCurl() {
             const raw = document.getElementById('curl-input').value;
             if (!raw) return;
+            const parsed = parseCurl(raw);
+            document.getElementById('t-url').value = parsed.url;
+            document.getElementById('t-method').value = parsed.method;
+            document.getElementById('t-headers').value = JSON.stringify(parsed.headers, null, 2);
+            document.getElementById('t-body').value = parsed.body;
+            hideCurlModal();
+            alert('cURL 解析成功！');
+        }
 
-            // 1. 解析 URL
-            const urlMatch = raw.match(/curl\s+['"]([^'"]+)['"]/i) || raw.match(/curl\s+([^\s\x27\x22]+)/i);
-            if (urlMatch) {
-                let url = urlMatch[1];
-                if (url.includes('/getSiteOrderTraceList')) document.getElementById('t-url').value = '/api/query/order_trace';
-                else if (url.includes('/queryZjPreOrderReport')) document.getElementById('t-url').value = '/province-report';
-                else if (url.includes('/getTodoCenterList')) document.getElementById('t-url').value = '/orders/todo';
-                else document.getElementById('t-url').value = url;
+        // ========== 收藏管理 ==========
+        async function loadFavorites() {
+            try {
+                const res = await fetch('/api/curls');
+                const data = await res.json();
+                savedCurls = data.data || [];
+                renderFavorites();
+            } catch (e) { console.error(e); }
+        }
+
+        function renderFavorites() {
+            const select = document.getElementById('favorites-select');
+            let html = '<option value="">我的收藏...</option>';
+            savedCurls.forEach(c => {
+                html += `<option value="${c.id}">${c.name}</option>`;
+            });
+            if (savedCurls.length > 0) {
+                html += '<option value="__manage__">── 管理收藏 ──</option>';
             }
+            select.innerHTML = html;
+        }
 
-            // 2. 解析 Method
-            if (raw.includes('--data') || raw.includes('-d ') || raw.includes('--data-raw')) {
-                document.getElementById('t-method').value = 'POST';
+        function loadFavoriteBySelect() {
+            const select = document.getElementById('favorites-select');
+            const id = select.value;
+            if (!id) return;
+            if (id === '__manage__') {
+                select.value = '';
+                showManageFavoritesModal();
+                return;
+            }
+            const c = savedCurls.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('t-url').value = c.url;
+            document.getElementById('t-method').value = c.method;
+            document.getElementById('t-headers').value = JSON.stringify(c.headers || {}, null, 2);
+            document.getElementById('t-body').value = c.body;
+            select.value = '';
+        }
+
+        function loadFavorite(id) {
+            const c = savedCurls.find(x => x.id === id);
+            if (!c) return;
+            document.getElementById('t-url').value = c.url;
+            document.getElementById('t-method').value = c.method;
+            document.getElementById('t-headers').value = JSON.stringify(c.headers || {}, null, 2);
+            document.getElementById('t-body').value = c.body;
+        }
+
+        function showSaveModal(editId = null) {
+            const modal = document.getElementById('save-modal');
+            const titleEl = document.getElementById('save-modal-title');
+            const nameEl = document.getElementById('save-name');
+            const remarkEl = document.getElementById('save-remark');
+            const editIdEl = document.getElementById('save-edit-id');
+
+            if (editId) {
+                const c = savedCurls.find(x => x.id === editId);
+                if (c) {
+                    titleEl.innerText = '编辑收藏';
+                    nameEl.value = c.name;
+                    remarkEl.value = c.remark || '';
+                    editIdEl.value = editId;
+                }
             } else {
-                document.getElementById('t-method').value = 'GET';
+                titleEl.innerText = '保存到收藏';
+                const url = document.getElementById('t-url').value;
+                nameEl.value = suggestName(url);
+                remarkEl.value = '';
+                editIdEl.value = '';
             }
+            modal.classList.add('active');
+        }
 
-            // 3. 解析 Headers
-            const headers = {};
-            // 匹配所有 -H 或 --header，考虑单引号、双引号、以及无引号
+        function hideSaveModal() { document.getElementById('save-modal').classList.remove('active'); }
+
+        function suggestName(url) {
+            if (url.includes('order_trace') || url.includes('OrderTrace')) return '预约单查询';
+            if (url.includes('todo') || url.includes('Todo')) return '待办事项';
+            if (url.includes('province') || url.includes('Province')) return '省市区报表';
+            const match = url.match(/\/([^\/\?]+)(?:\?|$)/);
+            return match ? match[1] : '新请求';
+        }
+
+        async function saveCurl() {
+            const name = document.getElementById('save-name').value.trim();
+            if (!name) { alert('请输入名称'); return; }
+            const editId = document.getElementById('save-edit-id').value;
+            const data = {
+                name: name,
+                remark: document.getElementById('save-remark').value.trim(),
+                url: document.getElementById('t-url').value,
+                method: document.getElementById('t-method').value,
+                headers: JSON.parse(document.getElementById('t-headers').value || '{}'),
+                body: document.getElementById('t-body').value,
+                contentType: 'application/json'
+            };
+
+            try {
+                if (editId) {
+                    await fetch('/api/curls/' + editId, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                } else {
+                    await fetch('/api/curls', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+                }
+                hideSaveModal();
+                loadFavorites();
+            } catch (e) { alert('保存失败: ' + e.message); }
+        }
+
+        function editFavorite(id) { showSaveModal(id); }
+
+        async function deleteFavorite(id) {
+            if (!confirm('确定删除这个收藏吗？')) return;
+            try {
+                await fetch('/api/curls/' + id, { method: 'DELETE' });
+                loadFavorites();
+                renderManageList();
+            } catch (e) { alert('删除失败: ' + e.message); }
+        }
+
+        function showManageFavoritesModal() {
+            renderManageList();
+            document.getElementById('manage-modal').classList.add('active');
+        }
+
+        function hideManageModal() {
+            document.getElementById('manage-modal').classList.remove('active');
+        }
+
+        function renderManageList() {
+            const list = document.getElementById('manage-list');
+            if (savedCurls.length === 0) {
+                list.innerHTML = '<div style="text-align: center; color: var(--text-dim); padding: 40px;">暂无收藏</div>';
+                return;
+            }
+            let html = '';
+            savedCurls.forEach(c => {
+                html += `<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid var(--border);">
+                    <div>
+                        <div style="font-weight: 500;">${c.name}</div>
+                        ${c.remark ? `<div style="font-size: 12px; color: var(--text-dim); margin-top: 2px;">${c.remark}</div>` : ''}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-sm" onclick="editFavorite('${c.id}'); hideManageModal();">编辑</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteFavorite('${c.id}')">删除</button>
+                    </div>
+                </div>`;
+            });
+            list.innerHTML = html;
+        }
+
+        // ========== cURL 解析器 ==========
+        function parseCurl(raw) {
+            const result = { url: '', method: 'GET', headers: {}, body: '{}', contentType: 'application/json' };
+
+            // URL
+            const urlMatch = raw.match(/curl\s+['"]([^'"]+)['"]/i) || raw.match(/curl\s+([^\s'"]+)/i);
+            if (urlMatch) result.url = urlMatch[1];
+
+            // Method
+            const methodMatch = raw.match(/-X\s+['"]?(\w+)['"]?/i);
+            if (methodMatch) result.method = methodMatch[1].toUpperCase();
+            else if (raw.includes('--data') || raw.includes('-d ') || raw.includes('--data-raw')) result.method = 'POST';
+
+            // Headers
             const headerRegex = /(?:-H|--header)\s+(['"])(.*?)\1/gi;
             let hMatch;
             while ((hMatch = headerRegex.exec(raw)) !== null) {
@@ -477,59 +830,246 @@
                 if (parts.length >= 2) {
                     const key = parts[0].trim();
                     const val = parts.slice(1).join(':').trim();
-                    // 过滤掉基础 header，只保留业务关键 header
-                    const skip = ['Cookie', 'User-Agent', 'Host', 'Origin', 'Referer', 'Accept-Encoding', 'Connection', 'Accept-Language'];
+                    const skip = ['Cookie', 'User-Agent', 'Host', 'Origin', 'Referer', 'Accept-Encoding', 'Connection', 'Accept-Language', 'sec-ch-ua', 'sec-fetch-site', 'sec-fetch-mode', 'sec-fetch-dest'];
                     if (!skip.some(s => s.toLowerCase() === key.toLowerCase())) {
-                        headers[key] = val;
+                        result.headers[key] = val;
+                        if (key.toLowerCase() === 'content-type') result.contentType = val;
                     }
                 }
             }
-            document.getElementById('t-headers').value = JSON.stringify(headers, null, 4);
 
-            // 4. 解析 Body
-            // 提高正则鲁棒性：匹配 --data-raw 后面被单引号或双引号包裹的内容，支持跨行
-            const bodyPatterns = [
-                /--data-raw\s+(['"])([\s\S]*?)\1/i,
-                /--data\s+(['"])([\s\S]*?)\1/i,
-                /-d\s+(['"])([\s\S]*?)\1/i
-            ];
-
-            let foundBody = false;
+            // Body
+            const bodyPatterns = [/--data-raw\s+(['"])([\s\S]*?)\1/i, /--data\s+(['"])([\s\S]*?)\1/i, /-d\s+(['"])([\s\S]*?)\1/i];
             for (const p of bodyPatterns) {
                 const bMatch = raw.match(p);
                 if (bMatch) {
                     const content = bMatch[2];
                     if (content.trim().startsWith('{')) {
-                        try {
-                            const jsonObj = JSON.parse(content);
-                            document.getElementById('t-body').value = JSON.stringify(jsonObj, null, 4);
-                        } catch (e) {
-                            document.getElementById('t-body').value = content;
-                        }
-                    } else {
-                        document.getElementById('t-body').value = content;
-                    }
-                    foundBody = true;
+                        try { result.body = JSON.stringify(JSON.parse(content), null, 2); }
+                        catch (e) { result.body = content; }
+                    } else { result.body = content; }
                     break;
                 }
             }
-
-            if (!foundBody) {
-                document.getElementById('t-body').value = '{}';
-            }
-
-            document.getElementById('curl-modal').style.display = 'none';
-            document.getElementById('curl-input').value = '';
-            alert('cURL 解析成功！已自动填充并映射关键业务 Headers。');
+            return result;
         }
 
+        // ========== cURL 转换器 ==========
+        function parseCurlForConverter() {
+            const raw = document.getElementById('conv-curl-input').value;
+            if (!raw) { alert('请先粘贴 cURL 命令'); return; }
+
+            const parsed = parseCurl(raw);
+            converterData.url = parsed.url;
+            converterData.method = parsed.method;
+            converterData.headers = parsed.headers;
+            converterData.contentType = parsed.contentType;
+
+            // 解析参数
+            converterData.params = [];
+            if (parsed.contentType.includes('json')) {
+                try {
+                    const bodyObj = JSON.parse(parsed.body);
+                    for (const [key, val] of Object.entries(bodyObj)) {
+                        converterData.params.push({ name: key, value: val, type: classifyParam(key), expr: 'keep' });
+                    }
+                } catch (e) { }
+            } else if (parsed.contentType.includes('urlencoded') || parsed.body.includes('=')) {
+                const pairs = parsed.body.split('&');
+                pairs.forEach(pair => {
+                    const [key, val] = pair.split('=');
+                    if (key) converterData.params.push({ name: key, value: decodeURIComponent(val || ''), type: classifyParam(key), expr: 'keep' });
+                });
+            }
+
+            // 显示信息
+            document.getElementById('conv-info').style.display = 'block';
+            document.getElementById('conv-info').innerHTML = `<strong>URL:</strong> ${parsed.url}<br><strong>Method:</strong> ${parsed.method}<br><strong>Content-Type:</strong> ${parsed.contentType}`;
+
+            // 渲染参数表格
+            renderParamsTable();
+            document.getElementById('conv-step2').style.display = 'block';
+            document.getElementById('conv-step3').style.display = 'block';
+        }
+
+        function classifyParam(name) {
+            const lower = name.toLowerCase();
+            if (paramRules.date.some(d => lower.includes(d.toLowerCase()))) return 'date';
+            if (paramRules.pagination.some(p => lower.includes(p.toLowerCase()))) return 'page';
+            if (paramRules.filter.some(f => lower.includes(f.toLowerCase()))) return 'filter';
+            return 'other';
+        }
+
+        function renderParamsTable() {
+            const tbody = document.getElementById('conv-params-body');
+            let html = '';
+            converterData.params.forEach((p, i) => {
+                const tagClass = `param-tag-${p.type}`;
+                const tagIcon = { date: '📅', page: '📄', filter: '🔍', other: '⚙️' }[p.type];
+                const tagLabel = { date: '日期', page: '分页', filter: '筛选', other: '其他' }[p.type];
+                const valDisplay = typeof p.value === 'object' ? JSON.stringify(p.value) : String(p.value);
+                const shortVal = valDisplay.length > 20 ? valDisplay.substring(0, 20) + '...' : valDisplay;
+
+                let selectHtml = '';
+                if (p.type === 'date') {
+                    selectHtml = `<select onchange="updateParamExpr(${i}, this.value)" style="width: 100%;">`;
+                    for (const [k, v] of Object.entries(dateExpressions)) {
+                        selectHtml += `<option value="${k}" ${p.expr === k ? 'selected' : ''}>${v.label}</option>`;
+                    }
+                    selectHtml += '</select>';
+                } else if (p.type === 'page') {
+                    // 分页参数：判断是 pageSize 还是 pageNum/currentPage
+                    const lowerName = p.name.toLowerCase();
+                    const isSize = lowerName.includes('size') || lowerName.includes('limit');
+                    selectHtml = `<select onchange="updatePageParam(${i}, this.value)" style="width: 100%;">`;
+                    selectHtml += `<option value="keep" ${p.expr === 'keep' ? 'selected' : ''}>保持原值</option>`;
+                    if (isSize) {
+                        selectHtml += `<option value="50">50 条/页</option>`;
+                        selectHtml += `<option value="100">100 条/页</option>`;
+                        selectHtml += `<option value="200">200 条/页</option>`;
+                        selectHtml += `<option value="500">500 条/页</option>`;
+                    } else {
+                        selectHtml += `<option value="1">第 1 页</option>`;
+                        selectHtml += `<option value="2">第 2 页</option>`;
+                        selectHtml += `<option value="3">第 3 页</option>`;
+                        selectHtml += `<option value="5">第 5 页</option>`;
+                        selectHtml += `<option value="10">第 10 页</option>`;
+                    }
+                    selectHtml += `<option value="custom">自定义...</option>`;
+                    selectHtml += '</select>';
+                } else {
+                    selectHtml = `<span style="color: var(--text-dim); font-size: 12px;">保持原值</span>`;
+                }
+
+                html += `<tr>
+                    <td><span class="param-tag ${tagClass}">${tagIcon} ${tagLabel}</span></td>
+                    <td class="param-name">${p.name}</td>
+                    <td class="param-value" title="${valDisplay}">${shortVal}</td>
+                    <td>${selectHtml}</td>
+                </tr>`;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function updatePageParam(index, value) {
+            if (value === 'custom') {
+                const customVal = prompt('请输入自定义值:', converterData.params[index].value);
+                if (customVal !== null && customVal !== '') {
+                    converterData.params[index].expr = 'custom';
+                    converterData.params[index].customValue = parseInt(customVal) || customVal;
+                }
+            } else if (value === 'keep') {
+                converterData.params[index].expr = 'keep';
+                converterData.params[index].customValue = null;
+            } else {
+                converterData.params[index].expr = 'custom';
+                converterData.params[index].customValue = parseInt(value);
+            }
+        }
+
+        function updateParamExpr(index, value) {
+            converterData.params[index].expr = value;
+        }
+
+        function generateN8nJson() {
+            const body = {};
+            converterData.params.forEach(p => {
+                if (p.type === 'date' && p.expr !== 'keep' && dateExpressions[p.expr]) {
+                    // 日期参数使用表达式
+                    body[p.name] = dateExpressions[p.expr].expr;
+                } else if (p.type === 'page' && p.customValue !== undefined && p.customValue !== null) {
+                    // 分页参数使用自定义值
+                    body[p.name] = p.customValue;
+                } else {
+                    // 其他保持原值
+                    body[p.name] = p.value;
+                }
+            });
+
+            let output;
+            if (converterData.contentType.includes('urlencoded')) {
+                const bodyStr = converterData.params.map(p => {
+                    let val;
+                    if (p.type === 'date' && p.expr !== 'keep' && dateExpressions[p.expr]) {
+                        val = dateExpressions[p.expr].expr;
+                    } else if (p.type === 'page' && p.customValue !== undefined && p.customValue !== null) {
+                        val = p.customValue;
+                    } else {
+                        val = p.value;
+                    }
+                    return `${p.name}=${encodeURIComponent(val)}`;
+                }).join('&');
+                output = { url: converterData.url, method: converterData.method, headers: { 'Content-Type': converterData.contentType, ...converterData.headers }, body: bodyStr, contentType: converterData.contentType };
+            } else {
+                output = { url: converterData.url, method: converterData.method, headers: { 'Content-Type': converterData.contentType, ...converterData.headers }, body: body, contentType: converterData.contentType };
+            }
+
+            document.getElementById('conv-output').innerText = JSON.stringify(output, null, 2);
+        }
+
+        function copyN8nJson() {
+            const text = document.getElementById('conv-output').innerText;
+            if (!text) { alert('请先生成 JSON'); return; }
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.querySelector('#conv-step3 .copy-btn');
+                btn.classList.add('copied');
+                setTimeout(() => btn.classList.remove('copied'), 1500);
+            });
+        }
+
+        function openInTester() {
+            if (!converterData.url) { alert('请先解析 cURL'); return; }
+            document.getElementById('t-url').value = converterData.url;
+            document.getElementById('t-method').value = converterData.method;
+            document.getElementById('t-headers').value = JSON.stringify(converterData.headers, null, 2);
+
+            // 构建 body - 使用与 generateN8nJson 相同的逻辑
+            if (converterData.contentType.includes('urlencoded')) {
+                const bodyStr = converterData.params.map(p => {
+                    let val;
+                    if (p.type === 'page' && p.customValue !== undefined && p.customValue !== null) {
+                        val = p.customValue;
+                    } else {
+                        val = p.value;
+                    }
+                    return `${p.name}=${val}`;
+                }).join('&');
+                document.getElementById('t-body').value = bodyStr;
+            } else {
+                const body = {};
+                converterData.params.forEach(p => {
+                    if (p.type === 'page' && p.customValue !== undefined && p.customValue !== null) {
+                        body[p.name] = p.customValue;
+                    } else {
+                        body[p.name] = p.value;
+                    }
+                });
+                document.getElementById('t-body').value = JSON.stringify(body, null, 2);
+            }
+
+            // 切换到 API 测试页
+            document.querySelectorAll('.nav-item')[2].click();
+        }
+
+        function clearConverter() {
+            document.getElementById('conv-curl-input').value = '';
+            document.getElementById('conv-info').style.display = 'none';
+            document.getElementById('conv-params-body').innerHTML = '';
+            document.getElementById('conv-output').innerText = '';
+            converterData = { url: '', method: 'POST', headers: {}, body: {}, contentType: 'application/json', params: [] };
+        }
+
+        function showConverterHelp() { document.getElementById('help-modal').classList.add('active'); }
+        function hideHelpModal() { document.getElementById('help-modal').classList.remove('active'); }
+
+        // ========== 设置 ==========
         async function loadConfig() {
             const res = await fetch('/admin/config');
             const c = await res.json();
             document.getElementById('s-port').value = c.port;
             document.getElementById('s-retries').value = c.maxRetries;
             document.getElementById('s-refresh').value = c.refreshTime;
-            document.getElementById('s-prevent').value = c.preventTime;
+            document.getElementById('s-prerefresh').value = c.preRefreshMinutes || 10;
         }
 
         async function commitSettings() {
@@ -537,27 +1077,21 @@
                 port: parseInt(document.getElementById('s-port').value),
                 maxRetries: parseInt(document.getElementById('s-retries').value),
                 refreshTime: document.getElementById('s-refresh').value,
-                preventTime: document.getElementById('s-prevent').value
+                preRefreshMinutes: parseInt(document.getElementById('s-prerefresh').value) || 10
             };
-            const res = await fetch('/admin/save-config', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(c)
-            });
+            const res = await fetch('/admin/save-config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(c) });
             const data = await res.json();
-            alert(data.message || '配置已成功保存！');
+            alert(data.message || '配置已保存！');
         }
 
+        // ========== 工具函数 ==========
         function fmtDetailedTime(s) {
             if (!s || s === "") return '--:--:--';
             const d = new Date(s);
             const now = new Date();
             const diffDays = Math.floor((d - now) / (1000 * 60 * 60 * 24));
-
             let timeStr = d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0') + ':' + d.getSeconds().toString().padStart(2, '0');
-            if (diffDays > 0) {
-                return diffDays + '天 ' + timeStr;
-            }
+            if (diffDays > 0) return diffDays + '天 ' + timeStr;
             return timeStr;
         }
 
@@ -568,18 +1102,40 @@
         }
 
         async function triggerRefresh() {
-            await fetch('/refresh', { method: 'POST' });
-            alert('刷新请求已发送，请观察控制台日志');
+            try {
+                const res = await fetch('/refresh', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    alert('Token 刷新成功！');
+                } else {
+                    alert('刷新失败: ' + (data.error || '未知错误'));
+                }
+                syncLogs(); // 立即同步日志
+                updateStatus(); // 立即更新状态
+            } catch (e) {
+                alert('请求失败: ' + e.message);
+            }
         }
 
         async function apiAction(url) {
-            await fetch(url);
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                if (!data.success) {
+                    alert('操作失败: ' + (data.error || '未知错误'));
+                }
+            } catch (e) {
+                alert('请求失败: ' + e.message);
+            }
         }
 
+        // ========== 初始化 ==========
         setInterval(updateStatus, 3000);
         setInterval(syncLogs, 2000);
+        setInterval(updateCountdown, 1000); // 每秒更新倒计时
         updateStatus();
         syncLogs();
+        loadFavorites();
     </script>
 </body>
 

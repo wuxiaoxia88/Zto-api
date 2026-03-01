@@ -16,6 +16,7 @@ import (
 	"syscall"
 	"time"
 
+	"zto-api-proxy/auth"
 	"zto-api-proxy/config"
 	"zto-api-proxy/logger"
 	"zto-api-proxy/proxy"
@@ -45,14 +46,19 @@ type Server struct {
 	zboxStatus  string
 	zboxPid     string
 	zboxLock    sync.Mutex
+	authManager *auth.AuthManager
+	rateLimiter *auth.RateLimiter
 }
 
 // NewServer 创建服务器
 func NewServer(proxyClient *proxy.Client, refreshFunc func() error) *Server {
+	cfg := config.GetConfig()
 	s := &Server{
 		proxyClient: proxyClient,
 		refreshFunc: refreshFunc,
 		zboxStatus:  "检测中...",
+		authManager: auth.NewAuthManager(),
+		rateLimiter: auth.NewRateLimiter(cfg.RateLimitPerMin, cfg.RateLimitPerMin*10),
 	}
 	s.CheckZBox() // 启动时检查一次
 	return s
@@ -64,43 +70,77 @@ func (s *Server) Start() error {
 
 	mux := http.NewServeMux()
 
-	// 静态资源控制面板
+	// 认证中间件
+	readAuth := s.authManager.Middleware(auth.PermRead)
+	writeAuth := s.authManager.Middleware(auth.PermWrite)
+	adminAuth := s.authManager.Middleware(auth.PermAdmin)
+
+	// 静态资源控制面板 (公开)
 	fSys, _ := fs.Sub(staticFS, "static")
 	mux.Handle("/", http.FileServer(http.FS(fSys)))
 
-	// 透传模式 API
-	mux.HandleFunc("/proxy", s.handleProxy)
-
-	// 便捷模式 API
-	mux.HandleFunc("/orders", s.handleOrders)
-	mux.HandleFunc("/orders/todo", s.handleOrdersTodo)
-	mux.HandleFunc("/province-report", s.handleProvinceReport)
-
-	// 管理 API
-	mux.HandleFunc("/status", s.handleStatus)
-	mux.HandleFunc("/refresh", s.handleRefresh)
+	// 公开 API (无需认证)
 	mux.HandleFunc("/health", s.handleHealth)
 
-	// GUI 专用控制 API
-	mux.HandleFunc("/admin/open-logs", s.handleOpenLogs)
-	mux.HandleFunc("/admin/open-debug", s.handleOpenDebug)
-	mux.HandleFunc("/admin/recent-logs", s.handleRecentLogs)
-	mux.HandleFunc("/admin/request-logs", s.handleRequestLogs)
-	mux.HandleFunc("/admin/config", s.handleGetConfig)
-	mux.HandleFunc("/admin/save-config", s.handleSaveConfig)
-	mux.HandleFunc("/admin/clear-logs", s.handleClearLogs)
+	// 透传模式 API (需 write 权限)
+	mux.Handle("/proxy", writeAuth(http.HandlerFunc(s.handleProxy)))
 
-	// 兼容性/自定义 API 路径
-	mux.HandleFunc("/api/query/order_trace", s.handleLegacyOrders)
+	// 便捷模式 API (需 read 权限)
+	mux.Handle("/orders", readAuth(http.HandlerFunc(s.handleOrders)))
+	mux.Handle("/orders/todo", readAuth(http.HandlerFunc(s.handleOrdersTodo)))
+	mux.Handle("/province-report", readAuth(http.HandlerFunc(s.handleProvinceReport)))
+
+	// 管理 API (需 read 权限)
+	mux.Handle("/status", readAuth(http.HandlerFunc(s.handleStatus)))
+	mux.Handle("/refresh", writeAuth(http.HandlerFunc(s.handleRefresh)))
+
+	// GUI 专用控制 API (需 admin 权限)
+	mux.Handle("/admin/open-logs", adminAuth(http.HandlerFunc(s.handleOpenLogs)))
+	mux.Handle("/admin/open-debug", adminAuth(http.HandlerFunc(s.handleOpenDebug)))
+	mux.Handle("/admin/recent-logs", readAuth(http.HandlerFunc(s.handleRecentLogs)))
+	mux.Handle("/admin/request-logs", readAuth(http.HandlerFunc(s.handleRequestLogs)))
+	mux.Handle("/admin/config", readAuth(http.HandlerFunc(s.handleGetConfig)))
+	mux.Handle("/admin/save-config", adminAuth(http.HandlerFunc(s.handleSaveConfig)))
+	mux.Handle("/admin/clear-logs", adminAuth(http.HandlerFunc(s.handleClearLogs)))
+
+	// API Key 管理 (需 admin 权限，但认证未启用时可自由访问)
+	mux.Handle("/admin/api-keys", adminAuth(http.HandlerFunc(s.authManager.HandleAPIKeys)))
+	mux.Handle("/admin/api-keys/", adminAuth(http.HandlerFunc(s.authManager.HandleAPIKeyByID)))
+
+	// 兼容性/自定义 API 路径 (需 read 权限)
+	mux.Handle("/api/query/order_trace", readAuth(http.HandlerFunc(s.handleLegacyOrders)))
+
+	// cURL 收藏管理 API (需 read/write 权限)
+	mux.Handle("/api/curls", readAuth(http.HandlerFunc(s.handleCurls)))
+	mux.Handle("/api/curls/", readAuth(http.HandlerFunc(s.handleCurlByID)))
+
+	// 构建中间件链: Security Headers → CORS → Rate Limit → Body Size → Log → Handler
+	handler := auth.SecurityHeaders(
+		s.corsMiddleware(
+			s.rateLimiter.Middleware(
+				auth.MaxBodySize(cfg.MaxRequestBodyMB)(
+					s.logMiddleware(mux),
+				),
+			),
+		),
+	)
 
 	s.httpServer = &http.Server{
-		Addr:         fmt.Sprintf("0.0.0.0:%d", cfg.Port),
-		Handler:      s.corsMiddleware(s.logMiddleware(mux)),
-		ReadTimeout:  30 * time.Second,
-		WriteTimeout: 60 * time.Second,
+		Addr:              fmt.Sprintf("0.0.0.0:%d", cfg.Port),
+		Handler:           handler,
+		ReadTimeout:       30 * time.Second,
+		WriteTimeout:      60 * time.Second,
+		ReadHeaderTimeout: 10 * time.Second,
+		IdleTimeout:       120 * time.Second,
+		MaxHeaderBytes:    1 << 20, // 1MB
 	}
 
 	logger.Info("HTTP 服务器启动在 http://0.0.0.0:%d", cfg.Port)
+	if cfg.AuthEnabled {
+		logger.Info("安全模式: API 认证已启用 (速率限制: %d 请求/分钟)", cfg.RateLimitPerMin)
+	} else {
+		logger.Warn("安全模式: API 认证未启用 (建议在外网环境下启用)")
+	}
 	return s.httpServer.ListenAndServe()
 }
 
@@ -116,8 +156,9 @@ func (s *Server) Stop() error {
 func (s *Server) corsMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Access-Control-Allow-Origin", "*")
-		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-		w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, X-API-Key, X-Signature, X-Timestamp, Authorization")
+		w.Header().Set("Access-Control-Expose-Headers", "X-RateLimit-Limit, X-RateLimit-Remaining, Retry-After")
 
 		if r.Method == "OPTIONS" {
 			w.WriteHeader(http.StatusOK)
@@ -327,7 +368,7 @@ func (s *Server) handleOrdersTodo(w http.ResponseWriter, r *http.Request) {
 	}
 
 	req := &proxy.ProxyRequest{
-		URL:    "https://preorder-query-center.gw.zt-express.com/preOrderQuery/getTodoCenterList",
+		URL:    "https://preorder-query-center.gw.zt-express.com/preOrderQuery/getSiteCardFilterCount",
 		Method: "POST",
 		Body:   body,
 	}
@@ -511,11 +552,22 @@ func (s *Server) handleOpenLogs(w http.ResponseWriter, r *http.Request) {
 	cfg := config.GetConfig()
 	logsDir := filepath.Join(cfg.DataDir, "logs")
 	os.MkdirAll(logsDir, 0755)
-	cmd := exec.Command("explorer", logsDir)
+
+	// Windows 下使用 cmd /c start 来打开文件夹，更可靠
+	var cmd *exec.Cmd
 	if runtime.GOOS == "windows" {
+		// 使用 cmd /c start "" "path" 格式，确保路径中有空格也能正常工作
+		cmd = exec.Command("cmd", "/c", "start", "", logsDir)
 		cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	} else {
+		cmd = exec.Command("xdg-open", logsDir)
 	}
-	cmd.Start()
+
+	if err := cmd.Start(); err != nil {
+		logger.Error("打开日志目录失败: %v", err)
+		s.jsonError(w, http.StatusInternalServerError, "无法打开日志目录: "+err.Error())
+		return
+	}
 	s.jsonResponse(w, map[string]bool{"success": true})
 }
 
@@ -524,11 +576,20 @@ func (s *Server) handleOpenDebug(w http.ResponseWriter, r *http.Request) {
 	cfg := config.GetConfig()
 	debugDir := filepath.Join(cfg.DataDir, "debug")
 	os.MkdirAll(debugDir, 0755)
-	cmd := exec.Command("explorer", debugDir)
+
+	var cmd *exec.Cmd
 	if runtime.GOOS == "windows" {
+		cmd = exec.Command("cmd", "/c", "start", "", debugDir)
 		cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	} else {
+		cmd = exec.Command("xdg-open", debugDir)
 	}
-	cmd.Start()
+
+	if err := cmd.Start(); err != nil {
+		logger.Error("打开调试目录失败: %v", err)
+		s.jsonError(w, http.StatusInternalServerError, "无法打开调试目录: "+err.Error())
+		return
+	}
 	s.jsonResponse(w, map[string]bool{"success": true})
 }
 
@@ -653,4 +714,85 @@ func (s *Server) jsonError(w http.ResponseWriter, code int, message string) {
 		"success": false,
 		"error":   message,
 	})
+}
+
+// ========== cURL 收藏管理 API ==========
+
+// 处理 /api/curls - GET 获取全部, POST 新增
+func (s *Server) handleCurls(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case "GET":
+		data := config.GetCurlsData()
+		s.jsonResponse(w, map[string]interface{}{
+			"success": true,
+			"data":    data.Curls,
+		})
+	case "POST":
+		var curl config.SavedCurl
+		if err := json.NewDecoder(r.Body).Decode(&curl); err != nil {
+			s.jsonError(w, http.StatusBadRequest, "无效的请求格式: "+err.Error())
+			return
+		}
+		// 生成 ID
+		curl.ID = fmt.Sprintf("%d", time.Now().UnixNano())
+		if err := config.AddCurl(&curl); err != nil {
+			s.jsonError(w, http.StatusInternalServerError, "保存失败: "+err.Error())
+			return
+		}
+		s.jsonResponse(w, map[string]interface{}{
+			"success": true,
+			"data":    curl,
+		})
+	default:
+		s.jsonError(w, http.StatusMethodNotAllowed, "只支持 GET/POST 方法")
+	}
+}
+
+// 处理 /api/curls/{id} - PUT 更新, DELETE 删除
+func (s *Server) handleCurlByID(w http.ResponseWriter, r *http.Request) {
+	// 提取 ID
+	path := r.URL.Path
+	id := strings.TrimPrefix(path, "/api/curls/")
+	if id == "" {
+		s.jsonError(w, http.StatusBadRequest, "缺少 ID 参数")
+		return
+	}
+
+	switch r.Method {
+	case "GET":
+		curl := config.GetCurlByID(id)
+		if curl == nil {
+			s.jsonError(w, http.StatusNotFound, "未找到指定的 cURL")
+			return
+		}
+		s.jsonResponse(w, map[string]interface{}{
+			"success": true,
+			"data":    curl,
+		})
+	case "PUT":
+		var curl config.SavedCurl
+		if err := json.NewDecoder(r.Body).Decode(&curl); err != nil {
+			s.jsonError(w, http.StatusBadRequest, "无效的请求格式: "+err.Error())
+			return
+		}
+		if err := config.UpdateCurl(id, &curl); err != nil {
+			s.jsonError(w, http.StatusInternalServerError, "更新失败: "+err.Error())
+			return
+		}
+		s.jsonResponse(w, map[string]interface{}{
+			"success": true,
+			"message": "更新成功",
+		})
+	case "DELETE":
+		if err := config.DeleteCurl(id); err != nil {
+			s.jsonError(w, http.StatusInternalServerError, "删除失败: "+err.Error())
+			return
+		}
+		s.jsonResponse(w, map[string]interface{}{
+			"success": true,
+			"message": "删除成功",
+		})
+	default:
+		s.jsonError(w, http.StatusMethodNotAllowed, "只支持 GET/PUT/DELETE 方法")
+	}
 }

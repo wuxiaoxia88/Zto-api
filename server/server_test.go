@@ -45,8 +45,8 @@ func TestHandleStatus(t *testing.T) {
 	var resp map[string]interface{}
 	json.Unmarshal(w.Body.Bytes(), &resp)
 
-	if resp["service"] != "running" {
-		t.Errorf("期望 service=running")
+	if resp["service"] != "active" {
+		t.Errorf("期望 service=active")
 	}
 }
 
