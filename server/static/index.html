@@ -17,7 +17,7 @@
     <div class="sidebar">
         <div class="logo">
             <div class="logo-box">Z</div>
-            <div style="font-weight: 700; font-size: 19px; letter-spacing: -0.5px;">ZTO Proxy</div>
+            <div style="font-weight: 700; font-size: 18px; letter-spacing: -0.5px;">ZTO Proxy</div>
         </div>
         <div class="nav-item active" onclick="switchTab('dashboard', this)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -36,7 +36,9 @@
         </div>
         <div class="nav-item" onclick="switchTab('tester', this)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
+                </path>
             </svg>
             API 测试
         </div>
@@ -46,13 +48,25 @@
             </svg>
             cURL 转换
         </div>
+        <div class="nav-item" onclick="switchTab('templates', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            查询模板
+        </div>
         <div class="nav-item" onclick="switchTab('settings', this)">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                </path>
             </svg>
             系统设置
         </div>
+        <div class="sidebar-footer">v3.0.0 · Phase 5</div>
     </div>
 
     <div class="content">
@@ -60,49 +74,179 @@
         <div id="tab-dashboard" class="section active">
             <div class="header">
                 <div>
-                    <div style="color: var(--text-dim); font-size: 13px; margin-bottom: 4px;">ZTO API PROXY SERVICE</div>
+                    <div
+                        style="color: var(--text-dim); font-size: 12px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 1px;">
+                        ZTO API PROXY SERVICE</div>
                     <h1>服务运行概览</h1>
                 </div>
                 <div style="display: flex; gap: 10px;">
-                    <button class="btn btn-primary" onclick="triggerRefresh()">立即刷新 Token</button>
+                    <button class="btn btn-primary" onclick="triggerRefresh()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M23 4v6h-6M1 20v-6h6"></path>
+                            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                        </svg>
+                        刷新 Token
+                    </button>
                     <button class="btn" onclick="apiAction('/admin/open-logs')">日志目录</button>
                 </div>
             </div>
 
+            <!-- 4-Card Stats Grid -->
             <div class="stats-grid">
-                <div class="card">
-                    <div class="card-label">身份验证状态</div>
+                <div class="card card-glow-green">
+                    <div class="card-label">身份验证</div>
                     <div class="card-val" id="auth-status">
                         <span class="dot" id="auth-dot"></span>
-                        <span id="auth-text">等待同步...</span>
+                        <span id="auth-text">同步中...</span>
                     </div>
-                    <div class="card-footer" id="last-sync">同步中...</div>
+                    <div class="card-footer" id="last-sync">等待数据...</div>
                 </div>
-                <div class="card">
-                    <div class="card-label">安全过期预测</div>
-                    <div id="expire-container" style="display: flex; flex-direction: column; gap: 6px;">
+                <div class="card card-glow-blue">
+                    <div class="card-label">健康监测</div>
+                    <div class="card-val">
+                        <span class="badge badge-success" id="health-badge">
+                            <span class="dot dot-success" style="width:6px;height:6px;"></span>
+                            <span id="health-text">Healthy</span>
+                        </span>
+                    </div>
+                    <div class="card-footer" id="health-footer">探测中...</div>
+                </div>
+                <div class="card card-glow-purple">
+                    <div class="card-label">过期预测</div>
+                    <div id="expire-container" style="display: flex; flex-direction: column; gap: 5px;">
                         <div>
-                            <span style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 2px;">应用授权 (10h)</span>
-                            <span class="card-val" style="color: var(--warning); font-size: 18px;" id="expire-app">--:--:--</span>
+                            <span
+                                style="font-size: 10px; color: var(--text-dim); display: block; margin-bottom: 1px;">应用授权
+                                (10h)</span>
+                            <span class="card-val" style="color: var(--warning); font-size: 17px;"
+                                id="expire-app">--:--:--</span>
                         </div>
-                        <div style="border-top: 1px solid var(--border); padding-top: 6px;">
-                            <span style="font-size: 11px; color: var(--text-dim); display: block; margin-bottom: 2px;">会话授权 (14d)</span>
-                            <span class="card-val" style="color: var(--success); font-size: 14px;" id="expire-sess">--:--:--</span>
+                        <div style="border-top: 1px solid var(--border); padding-top: 4px;">
+                            <span
+                                style="font-size: 10px; color: var(--text-dim); display: block; margin-bottom: 1px;">会话授权
+                                (14d)</span>
+                            <span class="card-val" style="color: var(--success); font-size: 13px;"
+                                id="expire-sess">--:--:--</span>
                         </div>
                     </div>
                 </div>
-                <div class="card">
-                    <div class="card-label">宝盒环境检测</div>
-                    <div class="card-val" id="zbox-status">检测中...</div>
+                <div class="card card-glow-cyan">
+                    <div class="card-label">宝盒环境</div>
+                    <div class="card-val" id="zbox-status" style="font-size: 16px;">检测中...</div>
                     <div class="card-footer" id="zbox-pid">PID: --</div>
                 </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h2>实时运行控制台</h2>
-                <span style="font-size: 12px; color: var(--text-dim);">实时滚动最新 50 条系统日志</span>
+            <!-- Two-Column Panels -->
+            <div class="panels-row">
+                <!-- Activity Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">运行指标</div>
+                        <span class="badge badge-info" id="metrics-goroutines">--</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div
+                            style="padding: 12px; background: var(--glass-bg); border-radius: 8px; border: 1px solid var(--glass-border);">
+                            <div
+                                style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px;">
+                                API 请求</div>
+                            <div style="font-size: 20px; font-weight: 700; color: var(--primary);"
+                                id="metrics-requests">0</div>
+                            <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">成功率: <span
+                                    id="metrics-success-rate" style="color: var(--success);">--%</span></div>
+                        </div>
+                        <div
+                            style="padding: 12px; background: var(--glass-bg); border-radius: 8px; border: 1px solid var(--glass-border);">
+                            <div
+                                style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px;">
+                                自动恢复</div>
+                            <div style="font-size: 20px; font-weight: 700; color: var(--cyan);" id="metrics-recoveries">
+                                0</div>
+                            <div style="font-size: 11px; color: var(--text-dim); margin-top: 4px;">探测: <span
+                                    id="metrics-probes" style="color: var(--text-secondary);">0</span></div>
+                        </div>
+                        <div
+                            style="padding: 12px; background: var(--glass-bg); border-radius: 8px; border: 1px solid var(--glass-border);">
+                            <div
+                                style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px;">
+                                内存使用</div>
+                            <div style="font-size: 20px; font-weight: 700; color: var(--purple);" id="metrics-heap">--
+                                MB</div>
+                        </div>
+                        <div
+                            style="padding: 12px; background: var(--glass-bg); border-radius: 8px; border: 1px solid var(--glass-border);">
+                            <div
+                                style="font-size: 10px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 6px;">
+                                探测延迟</div>
+                            <div style="font-size: 20px; font-weight: 700; color: var(--warning);" id="metrics-latency">
+                                -- ms</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <div class="panel-title">快速操作</div>
+                    </div>
+                    <div class="quick-actions">
+                        <div class="action-btn" onclick="quickQuery('orders')">
+                            <div class="action-icon action-icon-blue">📦</div>
+                            <div>
+                                <div style="font-weight: 600;">查询预约单</div>
+                                <div style="font-size: 11px; color: var(--text-dim);">今日订单列表</div>
+                            </div>
+                        </div>
+                        <div class="action-btn" onclick="quickQuery('todo')">
+                            <div class="action-icon action-icon-green">📋</div>
+                            <div>
+                                <div style="font-weight: 600;">待办统计</div>
+                                <div style="font-size: 11px; color: var(--text-dim);">网点待办汇总</div>
+                            </div>
+                        </div>
+                        <div class="action-btn" onclick="quickQuery('report')">
+                            <div class="action-icon action-icon-purple">📊</div>
+                            <div>
+                                <div style="font-weight: 600;">省区报表</div>
+                                <div style="font-size: 11px; color: var(--text-dim);">预约单质量报表</div>
+                            </div>
+                        </div>
+                        <div class="action-btn"
+                            onclick="switchTab('tester', document.querySelectorAll('.nav-item')[2])">
+                            <div class="action-icon action-icon-cyan">🔧</div>
+                            <div>
+                                <div style="font-weight: 600;">API 测试</div>
+                                <div style="font-size: 11px; color: var(--text-dim);">自定义请求</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="terminal" id="terminal"></div>
+
+            <!-- Console -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="margin-bottom: 0;">实时控制台</h2>
+                <span style="font-size: 11px; color: var(--text-dim);">最新 50 条系统日志</span>
+            </div>
+            <div class="terminal" id="terminal">
+                <div class="terminal-header">
+                    <div class="terminal-dot terminal-dot-red"></div>
+                    <div class="terminal-dot terminal-dot-yellow"></div>
+                    <div class="terminal-dot terminal-dot-green"></div>
+                    <span style="font-size: 11px; color: var(--text-dim); margin-left: 8px;">console</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Templates Tab (new) -->
+        <div id="tab-templates" class="section">
+            <div class="header">
+                <h1>查询模板管理</h1>
+                <button class="btn btn-primary btn-sm" onclick="loadTemplates()">刷新列表</button>
+            </div>
+            <div id="templates-list" style="display: grid; gap: 12px;"></div>
         </div>
 
         <!-- History Logs -->
@@ -131,7 +275,8 @@
                 <h1>API 测试终端</h1>
                 <div style="display: flex; gap: 8px;">
                     <button class="btn btn-sm" onclick="showCurlModal()">导入 cURL</button>
-                    <select id="favorites-select" onchange="loadFavoriteBySelect()" style="padding: 6px 12px; font-size: 12px; min-width: 120px;">
+                    <select id="favorites-select" onchange="loadFavoriteBySelect()"
+                        style="padding: 6px 12px; font-size: 12px; min-width: 120px;">
                         <option value="">我的收藏...</option>
                     </select>
                     <select id="t-presets" onchange="applyPreset()" style="padding: 6px 12px; font-size: 12px;">
@@ -150,13 +295,15 @@
                         <option>GET</option>
                         <option selected>POST</option>
                     </select>
-                    <input id="t-url" type="text" placeholder="输入 API URL" value="/api/query/order_trace" style="flex: 1;">
+                    <input id="t-url" type="text" placeholder="输入 API URL" value="/api/query/order_trace"
+                        style="flex: 1;">
                     <button class="btn btn-primary" onclick="execTest()">发送</button>
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                     <div>
                         <div class="form-label">Custom Headers (JSON)</div>
-                        <textarea id="t-headers" placeholder='{ "siteinfo": "...", "x-zop-ns": "..." }' style="width: 100%; height: 160px;">{}</textarea>
+                        <textarea id="t-headers" placeholder='{ "siteinfo": "...", "x-zop-ns": "..." }'
+                            style="width: 100%; height: 160px;">{}</textarea>
                     </div>
                     <div>
                         <div class="form-label">Request Payload</div>
@@ -187,7 +334,9 @@
                         <span class="step-number">1</span>
                         <span class="step-title">粘贴 cURL 命令</span>
                     </div>
-                    <textarea id="conv-curl-input" placeholder="curl 'https://api.zt-express.com/...' -H 'Content-Type: application/json' --data-raw '{...}'" style="width: 100%; flex: 1; min-height: 220px;"></textarea>
+                    <textarea id="conv-curl-input"
+                        placeholder="curl 'https://api.zt-express.com/...' -H 'Content-Type: application/json' --data-raw '{...}'"
+                        style="width: 100%; flex: 1; min-height: 220px;"></textarea>
                     <div style="margin-top: auto; padding-top: 12px; display: flex; gap: 10px;">
                         <button class="btn btn-primary" onclick="parseCurlForConverter()">解析 cURL</button>
                         <button class="btn" onclick="clearConverter()">清空</button>
@@ -212,7 +361,10 @@
                                 </tr>
                             </thead>
                             <tbody id="conv-params-body">
-                                <tr><td colspan="4" style="text-align: center; color: var(--text-dim);">请先解析 cURL 命令</td></tr>
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: var(--text-dim);">请先解析 cURL 命令
+                                    </td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -232,7 +384,8 @@
                         <button class="btn" onclick="openInTester()">在 API 测试打开</button>
                     </div>
                 </div>
-                <pre id="conv-output" class="code-block" style="min-height: 150px; max-height: 280px; overflow-y: auto;"></pre>
+                <pre id="conv-output" class="code-block"
+                    style="min-height: 150px; max-height: 280px; overflow-y: auto;"></pre>
             </div>
         </div>
 
@@ -258,7 +411,8 @@
                     <div class="form-group">
                         <label class="form-label">预刷新提前量 (分钟)</label>
                         <input type="number" id="s-prerefresh" style="width: 100%;" min="5" max="60" placeholder="10">
-                        <span style="font-size: 11px; color: var(--text-dim); margin-top: 4px; display: block;">Token 过期前多少分钟自动刷新</span>
+                        <span style="font-size: 11px; color: var(--text-dim); margin-top: 4px; display: block;">Token
+                            过期前多少分钟自动刷新</span>
                     </div>
                 </div>
                 <button class="btn btn-primary" style="width: 100%;" onclick="commitSettings()">保存所有配置</button>
@@ -273,8 +427,10 @@
                 <h2>导入浏览器 cURL 指令</h2>
                 <button class="modal-close" onclick="hideCurlModal()">&times;</button>
             </div>
-            <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">粘贴 Chrome DevTools 中 "Copy as cURL" 的内容，系统将自动解析 URL 和载荷。</p>
-            <textarea id="curl-input" placeholder="curl 'http://...' -H '...' --data-raw '{...}'" style="width:100%; height:180px; margin-bottom:16px;"></textarea>
+            <p style="font-size: 12px; color: var(--text-dim); margin-bottom: 12px;">粘贴 Chrome DevTools 中 "Copy as cURL"
+                的内容，系统将自动解析 URL 和载荷。</p>
+            <textarea id="curl-input" placeholder="curl 'http://...' -H '...' --data-raw '{...}'"
+                style="width:100%; height:180px; margin-bottom:16px;"></textarea>
             <div style="display:flex; justify-content:flex-end; gap:10px;">
                 <button class="btn" onclick="hideCurlModal()">取消</button>
                 <button class="btn btn-primary" onclick="parseAndImportCurl()">解析并导入</button>
@@ -415,6 +571,7 @@
             if (id === 'history') loadHistory();
             if (id === 'settings') loadConfig();
             if (id === 'tester') loadFavorites();
+            if (id === 'templates') loadTemplates();
         }
 
         // ========== 状态更新 ==========
@@ -439,13 +596,83 @@
                 document.getElementById('zbox-status').innerText = data.zboxStatus || '未检测';
                 document.getElementById('zbox-pid').innerText = 'PID: ' + (data.zboxPid || '--');
 
-                // 保存过期时间戳用于倒计时
+                // 健康状态
+                if (data.health) {
+                    const h = data.health;
+                    const badge = document.getElementById('health-badge');
+                    const htxt = document.getElementById('health-text');
+                    const hfoot = document.getElementById('health-footer');
+                    htxt.innerText = h.status === 'healthy' ? 'Healthy' : h.status === 'degraded' ? 'Degraded' : 'Unhealthy';
+                    badge.className = 'badge ' + (h.status === 'healthy' ? 'badge-success' : h.status === 'degraded' ? 'badge-warning' : 'badge-danger');
+                    hfoot.innerText = h.lastCheck ? '上次探测: ' + fmtTime(h.lastCheck) : '等待首次探测...';
+                }
+
                 tokenExpireData.appExpire = data.appExpire ? new Date(data.appExpire) : null;
                 tokenExpireData.sessExpire = data.sessExpire ? new Date(data.sessExpire) : null;
-
-                // 立即更新一次倒计时
                 updateCountdown();
             } catch (e) { }
+        }
+
+        // ========== 运行指标 ==========
+        async function fetchMetrics() {
+            try {
+                const res = await fetch('/metrics');
+                const data = await res.json();
+                if (data.runtime) {
+                    document.getElementById('metrics-goroutines').innerText = data.runtime.goroutines + ' goroutines';
+                    document.getElementById('metrics-heap').innerText = data.runtime.heapAllocMB?.toFixed(1) + ' MB';
+                }
+                if (data.health && data.health.metrics) {
+                    const m = data.health.metrics;
+                    document.getElementById('metrics-requests').innerText = m.totalRequests || 0;
+                    document.getElementById('metrics-recoveries').innerText = m.autoRecoveries || 0;
+                    document.getElementById('metrics-probes').innerText = m.totalProbes || 0;
+                    document.getElementById('metrics-latency').innerText = (m.avgProbeLatencyMs || 0) + ' ms';
+                    const rate = m.totalRequests > 0 ? ((m.successRequests / m.totalRequests) * 100).toFixed(1) : '--';
+                    document.getElementById('metrics-success-rate').innerText = rate + '%';
+                }
+            } catch (e) { }
+        }
+
+        // ========== 快速查询 ==========
+        function quickQuery(type) {
+            switchTab('tester', document.querySelectorAll('.nav-item')[2]);
+            setTimeout(() => {
+                const presets = document.getElementById('t-presets');
+                if (type === 'orders') presets.value = 'trace';
+                else if (type === 'todo') presets.value = 'todo';
+                else if (type === 'report') presets.value = 'province';
+                if (presets.value) applyPreset();
+            }, 100);
+        }
+
+        // ========== 模板管理 ==========
+        async function loadTemplates() {
+            try {
+                const res = await fetch('/api/v1/templates');
+                const data = await res.json();
+                const list = document.getElementById('templates-list');
+                if (!data.success || !data.data || data.data.length === 0) {
+                    list.innerHTML = '<div style="padding: 40px; text-align: center; color: var(--text-dim);">暂无查询模板</div>';
+                    return;
+                }
+                list.innerHTML = data.data.map(t => `
+                    <div class="card" style="cursor: default;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 600; font-size: 15px;">${t.name}</div>
+                                <div style="font-size: 12px; color: var(--text-dim); margin-top: 4px;">${t.description || ''}</div>
+                            </div>
+                            <span class="badge badge-info">${t.category || 'general'}</span>
+                        </div>
+                        <div style="margin-top: 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-dim); padding: 8px; background: var(--bg-code); border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            ${t.targetUrl}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (e) {
+                document.getElementById('templates-list').innerHTML = '<div style="padding: 20px; color: var(--danger);">加载失败</div>';
+            }
         }
 
         // 动态倒计时更新
@@ -1132,9 +1359,11 @@
         // ========== 初始化 ==========
         setInterval(updateStatus, 3000);
         setInterval(syncLogs, 2000);
-        setInterval(updateCountdown, 1000); // 每秒更新倒计时
+        setInterval(updateCountdown, 1000);
+        setInterval(fetchMetrics, 5000);
         updateStatus();
         syncLogs();
+        fetchMetrics();
         loadFavorites();
     </script>
 </body>
