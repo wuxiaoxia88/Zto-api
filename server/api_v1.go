@@ -66,6 +66,7 @@ func (s *Server) RegisterV1Routes(mux *http.ServeMux, readAuth, writeAuth func(h
 	// 公开
 	mux.HandleFunc("/api/v1/discover", s.handleDiscover)
 	mux.HandleFunc("/api/v1/openapi.json", s.handleOpenAPISpec)
+	mux.HandleFunc("/api/v1/docs", s.handleAPIDocs)
 
 	// 需认证
 	mux.Handle("/api/v1/capabilities", readAuth(http.HandlerFunc(s.handleCapabilities)))
@@ -581,4 +582,43 @@ func (s *Server) handleTaskByID(w http.ResponseWriter, r *http.Request) {
 	}
 
 	s.v1Response(w, http.StatusOK, task, nil)
+}
+
+// --- 交互式 API 文档 ---
+
+func (s *Server) handleAPIDocs(w http.ResponseWriter, r *http.Request) {
+	cfg := config.GetConfig()
+	specURL := fmt.Sprintf("http://localhost:%d/api/v1/openapi.json", cfg.Port)
+
+	html := `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>ZTO API Proxy - API 文档</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+    <style>
+        body { margin: 0; background: #0d0f16; }
+        .swagger-ui .topbar { display: none; }
+        .swagger-ui { max-width: 1200px; margin: 0 auto; }
+        .swagger-ui .info .title { color: #e8ecf4; }
+        .swagger-ui .scheme-container { background: #121520; }
+    </style>
+</head>
+<body>
+    <div id="swagger-ui"></div>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script>
+        SwaggerUIBundle({
+            url: '` + specURL + `',
+            dom_id: '#swagger-ui',
+            presets: [SwaggerUIBundle.presets.apis, SwaggerUIBundle.SwaggerUIStandalonePreset],
+            layout: "BaseLayout",
+            deepLinking: true
+        });
+    </script>
+</body>
+</html>`
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Write([]byte(html))
 }
