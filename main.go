@@ -165,7 +165,7 @@ func runTestMode() {
 	fmt.Printf("  - 端口: %d\n", cfg.Port)
 	fmt.Printf("  - 数据目录: %s\n", cfg.DataDir)
 	fmt.Printf("  - 刷新时间: %s\n", cfg.RefreshTime)
-	fmt.Printf("  - 预防时间: %s\n", cfg.PreventTime)
+	fmt.Printf("  - 预刷新提前量: %d 分钟\n", cfg.PreRefreshMinutes)
 	fmt.Printf("  - 最大重试: %d\n", cfg.MaxRetries)
 
 	// 检查 Token
